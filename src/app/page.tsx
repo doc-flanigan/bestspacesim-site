@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import CodeLastVerified from '@/components/CodeLastVerified';
 import { HeroCarousel } from '@/components/HeroCarousel';
 import { ScreenshotFigure, ScreenshotGrid } from '@/components/ScreenshotFigure';
 import { GameComparisonCard } from '@/components/GameComparisonCard';
@@ -444,6 +445,7 @@ function FreeFlyCTA() {
             </code>{' '}
             on signup for the standard 50,000 UEC enlistment bonus.
           </p>
+          <CodeLastVerified className="mt-2 text-xs text-muted" />
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <CTAButton size="lg" trackingLabel="home-free-fly" />
             <SecondaryButton size="lg" href={FREE_FLY_URL}>

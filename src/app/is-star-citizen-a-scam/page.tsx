@@ -193,7 +193,7 @@ export default function ScamPage() {
               you use it when creating an RSI account, the site owner receives an in-game
               reward from CIG, and you receive the standard 50,000 UEC signup bonus you
               would get with any referral code — it costs you nothing and requires no
-              purchase. That code is verified live monthly with dated receipts, and it is
+              purchase. That code is checked live daily with dated receipts, and it is
               the only referral code used anywhere on this network.
             </p>
           </div>
