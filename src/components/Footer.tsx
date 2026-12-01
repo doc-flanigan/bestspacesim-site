@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import CodeLastVerified from '@/components/CodeLastVerified';
 import Image from 'next/image';
 import { HUB_URL } from '@/lib/links';
 
@@ -54,6 +55,9 @@ export function Footer() {
           <ul className="mt-3 space-y-2 text-sm text-muted">
             <li className="text-muted">
               Referral code: STAR-GCQJ-N6NC
+            </li>
+            <li>
+              <CodeLastVerified className="text-muted text-xs" />
             </li>
           </ul>
         </div>
