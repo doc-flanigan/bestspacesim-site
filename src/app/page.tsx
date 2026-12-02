@@ -29,7 +29,7 @@ const faqs = [
   },
   {
     q: 'Can you try Star Citizen for free?',
-    a: 'Yes. Cloud Imperium runs Free Fly events a few times a year — typically Invictus Launch Week in May (DefenseCon in 2026) and the Intergalactic Aerospace Expo in November, plus shorter promo windows. During an event, anyone with a free RSI account gets a loaner ship plus a daily rotating ship roster to try, no purchase required. Between events, playing requires the one starter package RSI sells, the First Flight Pack ($60 list, often on sale for $45, as of October 2026).',
+    a: 'Yes. Cloud Imperium runs Free Fly events several times a year. In 2026 there were five: Coramor in February, Captains of Industry in April, DefenseCon in May, Foundation Festival from late July and the Intergalactic Aerospace Expo (IAE) in November. During an event, anyone with a free RSI account gets a loaner ship plus a daily rotating ship roster to try, no purchase required. Between events, playing requires the one starter package RSI sells, the First Flight Pack ($60 list, often on sale for $45, as of October 2026).',
   },
   {
     q: 'What should you compare before choosing a space sim?',
@@ -352,7 +352,7 @@ function WhyStarCitizen() {
     },
     {
       title: 'A temporary free-play window — when an event is on',
-      body: "Cloud Imperium runs Free Fly events a few times a year — typically Invictus Launch Week in May (DefenseCon in 2026) and the IAE in November, plus shorter promo windows. During an event, anyone with a free RSI account gets a loaner ship plus a daily rotating ship roster to try.",
+      body: "Cloud Imperium runs Free Fly events several times a year. In 2026 there were five: Coramor in February, Captains of Industry in April, DefenseCon in May, Foundation Festival from late July and the Intergalactic Aerospace Expo (IAE) in November. During an event, anyone with a free RSI account gets a loaner ship plus a daily rotating ship roster to try.",
     },
   ];
   return (
@@ -437,7 +437,7 @@ function FreeFlyCTA() {
             during a Free Fly.
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-offwhite/80">
-            Free Fly events run a few times a year — anyone with a free
+            Free Fly events run several times a year — anyone with a free
             account gets a loaner ship plus a daily rotation of ships to test.
             Use the referral code{' '}
             <code className="rounded bg-deepGreen/60 px-2 py-0.5 text-purple">

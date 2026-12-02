@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { CTAButton } from '@/components/CTAButton';
 import { SecondaryButton } from '@/components/SecondaryButton';
-import { FREE_FLY_URL, SITE_URL } from '@/lib/links';
+import { AUTHOR, FREE_FLY_URL, SITE_URL } from '@/lib/links';
 import { BreadcrumbsJsonLd } from '@/components/BreadcrumbsJsonLd';
 import { PageSources } from '@/components/PageSources';
 import { ScreenshotGrid, type Screenshot } from '@/components/ScreenshotFigure';
@@ -101,7 +101,7 @@ export default function ScamPage() {
     headline: 'Is Star Citizen a Scam? An Honest 2026 Answer',
     description:
       'Not a scam — a real, playable game with $1B in publicly disclosed funding and a content-complete SQ42 — but 13 years in alpha with real, fair criticisms.',
-    author: { '@type': 'Person', name: 'Doc_Flanigan' },
+    author: AUTHOR,
     mainEntityOfPage: `${SITE_URL}/is-star-citizen-a-scam`,
   };
 

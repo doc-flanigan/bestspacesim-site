@@ -1,13 +1,15 @@
 import Link from 'next/link';
 import { SecondaryButton } from '@/components/SecondaryButton';
-import { FREE_FLY_URL, SITE_URL } from '@/lib/links';
+import { AUTHOR, FREE_FLY_URL, SITE_URL } from '@/lib/links';
 import { BreadcrumbsJsonLd } from '@/components/BreadcrumbsJsonLd';
 import { PageSources } from '@/components/PageSources';
 
 export const metadata = {
-  title: 'Star Citizen Player Count 2026, Explained',
+  // Answer-first title and snippet (Grok audit 2026-12-01, item 5: 472
+  // impressions, 0 clicks, position 9.8). absolute = no site suffix, so it fits.
+  title: { absolute: 'Star Citizen Player Count 2026: There Is No Official Number' },
   description:
-    'There is no official Star Citizen player count. We explain what the 6.5M accounts figure really is, why estimates disagree 5x, and the signals you can verify.',
+    'No official count exists: CIG publishes no active-player numbers. The 6.5M figure is all-time RSI accounts, not players. Here is what you can verify.',
   alternates: { canonical: '/star-citizen-player-count' },
 };
 
@@ -83,7 +85,7 @@ export default function PlayerCountPage() {
     headline: 'Star Citizen Player Count 2026 — Why No Official Number Exists',
     description:
       'There is no official Star Citizen player count. What the 6.5M accounts figure actually is, why third-party estimates disagree 5x, and the signals you can verify.',
-    author: { '@type': 'Person', name: 'Doc_Flanigan' },
+    author: AUTHOR,
     mainEntityOfPage: `${SITE_URL}/star-citizen-player-count`,
   };
 
@@ -128,9 +130,9 @@ export default function PlayerCountPage() {
         <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-offwhite/85 sm:text-lg">
           <strong className="text-offwhite">
             There is no official Star Citizen player count. Cloud Imperium Games does not
-            publish active-player or concurrent-player statistics — every specific number
-            you have seen is either the all-time registered-accounts figure or a
-            third-party guess.
+            publish active-player or concurrent-player numbers. The often-quoted 6.5
+            million is all-time registered accounts, not players, and every other number
+            is a third-party guess.
           </strong>{' '}
           This page explains what the real numbers are, why the estimate sites disagree by
           5x, and which population signals you can actually verify.

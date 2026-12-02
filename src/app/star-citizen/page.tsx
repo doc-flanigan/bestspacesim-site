@@ -4,7 +4,7 @@ import { CTAButton } from '@/components/CTAButton';
 import { SecondaryButton } from '@/components/SecondaryButton';
 import { ScoreBadge } from '@/components/ScoreBadge';
 import { GAMES } from '@/data/games';
-import { HUB_URL, FREE_FLY_URL } from '@/lib/links';
+import { AUTHOR, HUB_URL, FREE_FLY_URL } from '@/lib/links';
 import { BreadcrumbsJsonLd } from '@/components/BreadcrumbsJsonLd';
 import { PageSources } from '@/components/PageSources';
 import { ScreenshotGrid, type Screenshot } from '@/components/ScreenshotFigure';
@@ -103,7 +103,7 @@ const sections: { heading: string; body: SectionBlock[] }[] = [
   {
     heading: 'Try it free during a Free Fly event',
     body: [
-      "Cloud Imperium runs Free Fly events a few times a year — typically Invictus Launch Week in May (DefenseCon in 2026) and the Intergalactic Aerospace Expo in November, plus shorter promo windows in between. During an event, anyone with a free RSI account can play the game's online world: a loaner ship for the duration of the event, plus a daily rotation of additional ships to test fly.",
+      "Cloud Imperium runs Free Fly events several times a year. In 2026 there were five: Coramor in February, Captains of Industry in April, DefenseCon in May, Foundation Festival from late July and the Intergalactic Aerospace Expo (IAE) in November. During an event, anyone with a free RSI account can play the game's online world: a loaner ship for the duration of the event, plus a daily rotation of additional ships to test fly.",
       "If the idea of Star Citizen interests you at all, wait for the next Free Fly and try it. No demo, no time-gated tutorial. Outside an event window, you can still create a free account and look around the website — but actual flight is gated to a game package purchase (RSI now sells one, the First Flight Pack) or a Free Fly window.",
     ],
   },
@@ -120,7 +120,7 @@ const faqs = [
   },
   {
     q: 'Can I play Star Citizen for free?',
-    a: 'During a Free Fly event, yes — anyone with a free RSI account can play the live game at no cost. Cloud Imperium runs these several times a year, typically around Invictus/DefenseCon in May and IAE in November.',
+    a: 'During a Free Fly event, yes — anyone with a free RSI account can play the live game at no cost. Cloud Imperium runs these several times a year. In 2026 there were five: Coramor in February, Captains of Industry in April, DefenseCon in May, Foundation Festival from late July and the Intergalactic Aerospace Expo (IAE) in November.',
   },
 ];
 
@@ -141,7 +141,7 @@ export default function StarCitizenPage() {
       bestRating: 10,
       worstRating: 0,
     },
-    author: { '@type': 'Person', name: 'Doc_Flanigan' },
+    author: AUTHOR,
     name: 'Star Citizen Review 2026 — Scored 9.4/10, Alpha Caveats Included',
   };
 
@@ -200,6 +200,13 @@ export default function StarCitizenPage() {
             {sc.developer} · {sc.released}
           </span>
         </div>
+        {/* Plain disclosure next to the score (Grok audit 2026-12-01, item 3). */}
+        <p className="mt-3 max-w-2xl text-sm text-offwhite/75">
+          <strong className="text-offwhite">Disclosure:</strong> We earn an
+          in-game referral bonus if you sign up with our code. The score is our
+          own opinion; the bonus does not change it, and it does not change your
+          50,000 UEC new-player bonus.
+        </p>
 
         <div className="relative mt-8 aspect-[16/8] overflow-hidden rounded-3xl border border-greenMid shadow-glow">
           <Image
