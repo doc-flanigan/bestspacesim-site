@@ -114,14 +114,14 @@ export default function HomePage() {
       <WhyStarCitizen />
 
       {/* Getting Started with Star Citizen */}
-      <section className="py-16 px-4" style={{ backgroundColor: '#0d1f16' }}>
+      <section className="py-16 px-4" style={{ backgroundColor: '#070b1a' }}>
         <div className="mx-auto max-w-3xl">
-          <h2 className="text-2xl font-bold mb-4" style={{ color: '#eef2ee' }}>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: '#eef1f8' }}>
             Ready to try it? Here&apos;s where to start.
           </h2>
-          <p className="mb-4" style={{ color: '#7a8f7d' }}>
+          <p className="mb-4" style={{ color: '#8b93b0' }}>
             Since October 2026, RSI has sold one starter package, the{' '}
-            <strong style={{ color: '#eef2ee' }}>Star Citizen First Flight Pack</strong> ($60 list, $45 on sale on the RSI store when read on December 2, 2026).
+            <strong style={{ color: '#eef1f8' }}>Star Citizen First Flight Pack</strong> ($60 list, $45 on sale on the RSI store when read on December 2, 2026).
             It includes the game, an Aurora Mk II starter ship, six months of insurance, and 10,000 UEC.
             It also gives you 30-day loaner access to three more starter ships, so you can try mining,
             salvage and cargo hauling before you pick a ship to buy later.
@@ -140,12 +140,12 @@ export default function HomePage() {
               ]}
             />
           </div>
-          <p className="mb-6" style={{ color: '#7a8f7d' }}>
+          <p className="mb-6" style={{ color: '#8b93b0' }}>
             Before you buy: use a referral code when you create your account and you&apos;ll
             get{' '}
-            <strong style={{ color: '#eef2ee' }}>50,000 bonus UEC</strong>{' '}
+            <strong style={{ color: '#eef1f8' }}>50,000 bonus UEC</strong>{' '}
             added automatically. Use code{' '}
-            <strong style={{ color: '#eef2ee' }}>STAR-GCQJ-N6NC</strong>.
+            <strong style={{ color: '#eef1f8' }}>STAR-GCQJ-N6NC</strong>.
           </p>
           <div className="mb-6 max-w-md">
             <ScreenshotFigure
@@ -166,7 +166,7 @@ export default function HomePage() {
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center text-sm underline underline-offset-4 hover:opacity-80 transition-opacity"
-              style={{ color: '#7a8f7d' }}
+              style={{ color: '#8b93b0' }}
             >
               See what the First Flight Pack includes →
             </a>

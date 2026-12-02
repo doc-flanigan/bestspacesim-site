@@ -6,8 +6,8 @@
       <stop offset="100%" stop-color="#7b39df"/>
     </radialGradient>
   </defs>
-  <rect width="32" height="32" rx="7" fill="#0d1f16"/>
+  <rect width="32" height="32" rx="7" fill="#070b1a"/>
   <ellipse cx="16" cy="16" rx="13" ry="4.6" fill="none" stroke="#9b59ff" stroke-width="1.7" transform="rotate(-25 16 16)" opacity="0.9"/>
   <circle cx="16" cy="16" r="8" fill="url(#bssPlanet)"/>
-  <circle cx="24.5" cy="7.5" r="1" fill="#eef2ee"/>
+  <circle cx="24.5" cy="7.5" r="1" fill="#eef1f8"/>
 </svg>

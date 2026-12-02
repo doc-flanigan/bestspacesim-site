@@ -5,14 +5,14 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        deepGreen: '#0d1f16',
-        greenMid: '#142b1e',
+        deepGreen: '#070b1a',
+        greenMid: '#111a33',
         purple: {
           DEFAULT: '#9b59ff',
           dark: '#7b39df',
         },
-        offwhite: '#eef2ee',
-        muted: '#7a8f7d',
+        offwhite: '#eef1f8',
+        muted: '#8b93b0',
       },
       fontFamily: {
         sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
