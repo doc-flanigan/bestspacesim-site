@@ -70,6 +70,13 @@ export function Footer() {
             Doc_Flanigan.
           </p>
           <p className="max-w-md sm:text-right">
+            {/* RSI's required fan-site notice, character for character (RSI
+                Fankit and Fandom FAQ; ledger claim rsi-fan-site-notice).
+                Keep it at the same size as the other notices. */}
+            This is an unofficial Star Citizen fan site, not affiliated with
+            the Cloud Imperium group of companies. All content on this site not
+            authored by its host or users are property of their respective
+            owners.{' '}
             Not affiliated with Cloud Imperium Games or any other studio. All
             game names and trademarks belong to their respective owners.{' '}
             Affiliate disclosure: If you create a Star Citizen account using

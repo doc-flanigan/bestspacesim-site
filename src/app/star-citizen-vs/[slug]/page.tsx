@@ -15,6 +15,18 @@ function opponentBySlug(slug: string): Game | undefined {
   return GAMES.find((g) => g.id === slug && g.id !== 'star-citizen');
 }
 
+// Per-matchup answer-first title, snippet and lead (Grok audit 2026-12-01,
+// item 5: /star-citizen-vs/starfield had 221 impressions, 0 clicks, position ~9).
+// `title` is absolute (no site suffix) so it fits in the result.
+const VS_OVERRIDES: Record<string, { title: string; description: string; lead: string }> = {
+  starfield: {
+    title: 'Star Citizen vs Starfield: Sim Universe or Solo RPG? (2026)',
+    description:
+      'Short answer: Starfield is a finished single-player RPG; Star Citizen is a seamless online space sim, still in alpha. Which to pick, and why.',
+    lead: 'Short answer: play Starfield if you want a finished single-player Bethesda RPG with quests, companions and a story. Play Star Citizen if you want to fly every step from a planet surface to orbit, in an online universe shared with other players. Starfield is the polished game today; Star Citizen is still in alpha, and you can try it free during a Free Fly event.',
+  },
+};
+
 export function generateStaticParams() {
   return GAMES.filter((g) => g.id !== 'star-citizen').map((g) => ({ slug: g.id }));
 }
@@ -22,10 +34,11 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const opp = opponentBySlug(params.slug);
   if (!opp) return { robots: { index: false, follow: false } };
-  const title = `Star Citizen vs ${opp.title} (2026)`;
-  const description = `Star Citizen vs ${opp.title} in 2026 — a feature-by-feature comparison of scale, flight, economy, and price, plus which space sim is the right pick for you.`;
+  const o = VS_OVERRIDES[opp.id];
+  const title = o?.title ?? `Star Citizen vs ${opp.title} (2026)`;
+  const description = o?.description ?? `Star Citizen vs ${opp.title} in 2026 — a feature-by-feature comparison of scale, flight, economy, and price, plus which space sim is the right pick for you.`;
   return {
-    title,
+    title: o ? { absolute: title } : title,
     description,
     alternates: { canonical: `/star-citizen-vs/${opp.id}` },
     openGraph: { title, description, type: 'article',
@@ -73,7 +86,7 @@ export default function VersusPage({ params }: { params: { slug: string } }) {
     },
     {
       q: 'Can you play Star Citizen for free?',
-      a: 'Yes. Cloud Imperium runs Free Fly events several times a year (typically May and November) where anyone with a free account can play the full game at no cost. A referral code adds a 50,000 UEC signup bonus.',
+      a: 'Yes. Cloud Imperium runs Free Fly events several times a year. In 2026 there were five: Coramor in February, Captains of Industry in April, DefenseCon in May, Foundation Festival from late July and the Intergalactic Aerospace Expo (IAE) in November. During each window, anyone with a free account can play the full game at no cost. A referral code adds a 50,000 UEC signup bonus.',
     },
   ];
 
@@ -111,6 +124,11 @@ export default function VersusPage({ params }: { params: { slug: string } }) {
         <h1 className="mt-3 text-balance font-display text-4xl font-semibold leading-tight text-offwhite sm:text-5xl md:text-6xl">
           Star Citizen vs {opp.title}
         </h1>
+        {VS_OVERRIDES[opp.id] && (
+          <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-offwhite/85 sm:text-lg">
+            {VS_OVERRIDES[opp.id].lead}
+          </p>
+        )}
 
         <div className="mt-6 rounded-2xl border border-purple/40 bg-greenMid/40 p-6 sm:p-8">
           <h2 className="text-[11px] font-semibold uppercase tracking-wider text-purple">

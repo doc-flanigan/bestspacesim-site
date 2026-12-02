@@ -13,6 +13,19 @@
         ]
       },
       {
+        "id": "freefly-event-based-not-always-on",
+        "claim": "Free Fly access is event-based, not always-on — CIG runs scheduled windows several times a year (in 2026: Coramor in February, Captains of Industry in April, DefenseCon in May, Foundation Festival from late July and IAE in November); outside an event, playing requires a Game Package.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/en/comm-link/transmission/20975-Love-Luck-And-Adventure-Your-February-In-The-Verse",
+          "https://robertsspaceindustries.com/en/comm-link/transmission/21053-Captains-Of-Industry-2026",
+          "https://robertsspaceindustries.com/en/comm-link/transmission/21147-DefenseCon-2956-About",
+          "https://robertsspaceindustries.com/en/comm-link/transmission/21211-Foundation-Festival-2026",
+          "https://robertsspaceindustries.com/en/comm-link/transmission/21389-Countdown-To-IAE-2956",
+          "https://robertsspaceindustries.com/en/comm-link/transmission/20861-Intergalactic-Aerospace-Expo-2955-Free-Fly-And-Manufacturer-Schedule"
+        ]
+      },
+      {
         "id": "no-free-trial-only-freefly",
         "claim": "Star Citizen does not offer a free trial; only Free Fly Events allow free temporary access",
         "status": "verified",
@@ -24,10 +37,14 @@
     "/best-space-games": [
       {
         "id": "freefly-event-based-not-always-on",
-        "claim": "Free Fly access is event-based, not always-on — CIG runs scheduled windows a few times per year (typically Invictus/DefenseCon in May and IAE in November); outside an event, playing requires a Game Package.",
+        "claim": "Free Fly access is event-based, not always-on — CIG runs scheduled windows several times a year (in 2026: Coramor in February, Captains of Industry in April, DefenseCon in May, Foundation Festival from late July and IAE in November); outside an event, playing requires a Game Package.",
         "status": "verified",
         "sources": [
+          "https://robertsspaceindustries.com/en/comm-link/transmission/20975-Love-Luck-And-Adventure-Your-February-In-The-Verse",
+          "https://robertsspaceindustries.com/en/comm-link/transmission/21053-Captains-Of-Industry-2026",
           "https://robertsspaceindustries.com/en/comm-link/transmission/21147-DefenseCon-2956-About",
+          "https://robertsspaceindustries.com/en/comm-link/transmission/21211-Foundation-Festival-2026",
+          "https://robertsspaceindustries.com/en/comm-link/transmission/21389-Countdown-To-IAE-2956",
           "https://robertsspaceindustries.com/en/comm-link/transmission/20861-Intergalactic-Aerospace-Expo-2955-Free-Fly-And-Manufacturer-Schedule"
         ]
       },
@@ -43,30 +60,13 @@
     ],
     "/is-star-citizen-a-scam": [
       {
-        "id": "current-alpha-version-4-10-1",
-        "claim": "The current live Star Citizen build is Alpha 4.10.1, released September 16, 2026 as build 4.10.1-LIVE.12650677; its release notes list Long Term Persistence as preserved (no wipe), with new accounts starting on 20,000 aUEC.",
-        "status": "verified",
-        "sources": [
-          "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21330-Star-Citizen-Alpha-4101"
-        ]
-      },
-      {
-        "id": "current-alpha-version-4-10-2",
-        "claim": "The current live Star Citizen build is Alpha 4.10.2, released October 9, 2026 as build 4.10.2-LIVE.12881860; its release notes list Long Term Persistence as preserved (no wipe), with new accounts starting on 20,000 aUEC.",
-        "status": "verified",
-        "sources": [
-          "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21351-Star-Citizen-Alpha-4102",
-          "https://robertsspaceindustries.com/patch-notes",
-          "https://status.robertsspaceindustries.com/issues/2026-10-09_live-deployment/index.html"
-        ]
-      },
-      {
         "id": "current-alpha-version-4-10-3",
         "claim": "The current live Star Citizen build is Alpha 4.10.3, released November 12, 2026 as build 4.10.3-LIVE.13165946; its release notes list Long Term Persistence as preserved (no wipe), with new accounts starting on 20,000 aUEC.",
         "status": "verified",
         "sources": [
           "https://robertsspaceindustries.com/comm-link/Patch-Notes/21429-Star-Citizen-Alpha-4103",
-          "https://robertsspaceindustries.com/patch-notes"
+          "https://robertsspaceindustries.com/patch-notes",
+          "https://status.robertsspaceindustries.com/issues/2026-11-12_live-deployment/index.html"
         ]
       },
       {
@@ -122,30 +122,13 @@
         ]
       },
       {
-        "id": "current-alpha-version-4-10-1",
-        "claim": "The current live Star Citizen build is Alpha 4.10.1, released September 16, 2026 as build 4.10.1-LIVE.12650677; its release notes list Long Term Persistence as preserved (no wipe), with new accounts starting on 20,000 aUEC.",
-        "status": "verified",
-        "sources": [
-          "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21330-Star-Citizen-Alpha-4101"
-        ]
-      },
-      {
-        "id": "current-alpha-version-4-10-2",
-        "claim": "The current live Star Citizen build is Alpha 4.10.2, released October 9, 2026 as build 4.10.2-LIVE.12881860; its release notes list Long Term Persistence as preserved (no wipe), with new accounts starting on 20,000 aUEC.",
-        "status": "verified",
-        "sources": [
-          "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21351-Star-Citizen-Alpha-4102",
-          "https://robertsspaceindustries.com/patch-notes",
-          "https://status.robertsspaceindustries.com/issues/2026-10-09_live-deployment/index.html"
-        ]
-      },
-      {
         "id": "current-alpha-version-4-10-3",
         "claim": "The current live Star Citizen build is Alpha 4.10.3, released November 12, 2026 as build 4.10.3-LIVE.13165946; its release notes list Long Term Persistence as preserved (no wipe), with new accounts starting on 20,000 aUEC.",
         "status": "verified",
         "sources": [
           "https://robertsspaceindustries.com/comm-link/Patch-Notes/21429-Star-Citizen-Alpha-4103",
-          "https://robertsspaceindustries.com/patch-notes"
+          "https://robertsspaceindustries.com/patch-notes",
+          "https://status.robertsspaceindustries.com/issues/2026-11-12_live-deployment/index.html"
         ]
       },
       {
@@ -159,10 +142,14 @@
       },
       {
         "id": "freefly-event-based-not-always-on",
-        "claim": "Free Fly access is event-based, not always-on — CIG runs scheduled windows a few times per year (typically Invictus/DefenseCon in May and IAE in November); outside an event, playing requires a Game Package.",
+        "claim": "Free Fly access is event-based, not always-on — CIG runs scheduled windows several times a year (in 2026: Coramor in February, Captains of Industry in April, DefenseCon in May, Foundation Festival from late July and IAE in November); outside an event, playing requires a Game Package.",
         "status": "verified",
         "sources": [
+          "https://robertsspaceindustries.com/en/comm-link/transmission/20975-Love-Luck-And-Adventure-Your-February-In-The-Verse",
+          "https://robertsspaceindustries.com/en/comm-link/transmission/21053-Captains-Of-Industry-2026",
           "https://robertsspaceindustries.com/en/comm-link/transmission/21147-DefenseCon-2956-About",
+          "https://robertsspaceindustries.com/en/comm-link/transmission/21211-Foundation-Festival-2026",
+          "https://robertsspaceindustries.com/en/comm-link/transmission/21389-Countdown-To-IAE-2956",
           "https://robertsspaceindustries.com/en/comm-link/transmission/20861-Intergalactic-Aerospace-Expo-2955-Free-Fly-And-Manufacturer-Schedule"
         ]
       },
@@ -211,30 +198,13 @@
         ]
       },
       {
-        "id": "current-alpha-version-4-10-1",
-        "claim": "The current live Star Citizen build is Alpha 4.10.1, released September 16, 2026 as build 4.10.1-LIVE.12650677; its release notes list Long Term Persistence as preserved (no wipe), with new accounts starting on 20,000 aUEC.",
-        "status": "verified",
-        "sources": [
-          "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21330-Star-Citizen-Alpha-4101"
-        ]
-      },
-      {
-        "id": "current-alpha-version-4-10-2",
-        "claim": "The current live Star Citizen build is Alpha 4.10.2, released October 9, 2026 as build 4.10.2-LIVE.12881860; its release notes list Long Term Persistence as preserved (no wipe), with new accounts starting on 20,000 aUEC.",
-        "status": "verified",
-        "sources": [
-          "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21351-Star-Citizen-Alpha-4102",
-          "https://robertsspaceindustries.com/patch-notes",
-          "https://status.robertsspaceindustries.com/issues/2026-10-09_live-deployment/index.html"
-        ]
-      },
-      {
         "id": "current-alpha-version-4-10-3",
         "claim": "The current live Star Citizen build is Alpha 4.10.3, released November 12, 2026 as build 4.10.3-LIVE.13165946; its release notes list Long Term Persistence as preserved (no wipe), with new accounts starting on 20,000 aUEC.",
         "status": "verified",
         "sources": [
           "https://robertsspaceindustries.com/comm-link/Patch-Notes/21429-Star-Citizen-Alpha-4103",
-          "https://robertsspaceindustries.com/patch-notes"
+          "https://robertsspaceindustries.com/patch-notes",
+          "https://status.robertsspaceindustries.com/issues/2026-11-12_live-deployment/index.html"
         ]
       },
       {
@@ -244,6 +214,19 @@
         "sources": [
           "https://robertsspaceindustries.com/en/pledge/Packages/Star-Citizen-First-Flight-Pack",
           "https://robertsspaceindustries.com/en/store/pledge/browse/game-packages"
+        ]
+      },
+      {
+        "id": "freefly-event-based-not-always-on",
+        "claim": "Free Fly access is event-based, not always-on — CIG runs scheduled windows several times a year (in 2026: Coramor in February, Captains of Industry in April, DefenseCon in May, Foundation Festival from late July and IAE in November); outside an event, playing requires a Game Package.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/en/comm-link/transmission/20975-Love-Luck-And-Adventure-Your-February-In-The-Verse",
+          "https://robertsspaceindustries.com/en/comm-link/transmission/21053-Captains-Of-Industry-2026",
+          "https://robertsspaceindustries.com/en/comm-link/transmission/21147-DefenseCon-2956-About",
+          "https://robertsspaceindustries.com/en/comm-link/transmission/21211-Foundation-Festival-2026",
+          "https://robertsspaceindustries.com/en/comm-link/transmission/21389-Countdown-To-IAE-2956",
+          "https://robertsspaceindustries.com/en/comm-link/transmission/20861-Intergalactic-Aerospace-Expo-2955-Free-Fly-And-Manufacturer-Schedule"
         ]
       },
       {
@@ -302,6 +285,19 @@
       }
     ],
     "/star-citizen-vs": [
+      {
+        "id": "freefly-event-based-not-always-on",
+        "claim": "Free Fly access is event-based, not always-on — CIG runs scheduled windows several times a year (in 2026: Coramor in February, Captains of Industry in April, DefenseCon in May, Foundation Festival from late July and IAE in November); outside an event, playing requires a Game Package.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/en/comm-link/transmission/20975-Love-Luck-And-Adventure-Your-February-In-The-Verse",
+          "https://robertsspaceindustries.com/en/comm-link/transmission/21053-Captains-Of-Industry-2026",
+          "https://robertsspaceindustries.com/en/comm-link/transmission/21147-DefenseCon-2956-About",
+          "https://robertsspaceindustries.com/en/comm-link/transmission/21211-Foundation-Festival-2026",
+          "https://robertsspaceindustries.com/en/comm-link/transmission/21389-Countdown-To-IAE-2956",
+          "https://robertsspaceindustries.com/en/comm-link/transmission/20861-Intergalactic-Aerospace-Expo-2955-Free-Fly-And-Manufacturer-Schedule"
+        ]
+      },
       {
         "id": "referral-enlistment-bonus-50k-uec",
         "claim": "New RSI accounts created with a referral code receive a 50,000 UEC enlistment bonus.",

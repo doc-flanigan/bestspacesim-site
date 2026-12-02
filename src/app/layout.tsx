@@ -5,6 +5,7 @@ import './globals.css';
 import { NavBar } from '@/components/NavBar';
 import { Footer } from '@/components/Footer';
 import { FreeFlyBanner } from '@/components/FreeFlyBanner';
+import { AUTHOR, ORG_ID, WEBSITE_ID } from '@/lib/links';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -61,10 +62,42 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
+// Brand entities (Grok audit 2026-12-01, item 4). Named "bestspacesim.com";
+// sameAs points at the network hub; founder is the hub's Person entity.
+const orgJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': ORG_ID,
+  name: 'bestspacesim.com',
+  url: 'https://bestspacesim.com',
+  logo: 'https://bestspacesim.com/apple-icon.png',
+  sameAs: ['https://dayonecitizen.com'],
+  founder: AUTHOR,
+  description:
+    'Unofficial Star Citizen fan site that ranks the best space simulation games.',
+};
+
+const websiteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': WEBSITE_ID,
+  name: 'bestspacesim.com',
+  url: 'https://bestspacesim.com',
+  publisher: { '@id': ORG_ID },
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${orbitron.variable}`}>
       <body className="font-sans antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
         <script
           dangerouslySetInnerHTML={{
             __html:
