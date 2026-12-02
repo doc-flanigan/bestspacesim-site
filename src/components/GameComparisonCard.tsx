@@ -32,6 +32,11 @@ export function GameComparisonCard({ game, highlight = false }: Props) {
             sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 380px"
             className="object-cover"
           />
+          {game.image.credit && (
+            <span className="absolute bottom-0 right-0 rounded-tl-md bg-deepGreen/75 px-2 py-0.5 text-[10px] text-offwhite/70">
+              {game.image.credit}
+            </span>
+          )}
         </div>
       ) : (
         <div

@@ -74,7 +74,7 @@ const faqs = [
   },
   {
     q: 'Is Star Citizen dead or dying in 2026?',
-    a: 'The verifiable signals say no: the public funding tracker crossed $1 billion on May 24, 2026, from over 6.5 million backer accounts, and the live alpha continues to ship patches. Community consensus is that servers feel populated. But no official player count exists, so no one can prove a population figure in either direction.',
+    a: 'The verifiable signals say no: the public funding tracker crossed $1 billion on May 24, 2026, from over 6.5 million backer accounts, and the live alpha keeps shipping patches (the current live build is Alpha 4.10.3, released November 12, 2026). Community consensus is that servers feel populated. But no official player count exists, so no one can prove a population figure in either direction.',
   },
 ];
 
@@ -137,6 +137,29 @@ export default function PlayerCountPage() {
           This page explains what the real numbers are, why the estimate sites disagree by
           5x, and which population signals you can actually verify.
         </p>
+
+        <div className="mt-6 rounded-2xl border border-purple/40 bg-greenMid/40 p-6">
+          <h2 className="text-[11px] font-semibold uppercase tracking-wider text-purple">
+            Quick answer
+          </h2>
+          <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-3">
+            <div>
+              <dt className="font-semibold text-offwhite">Official player count</dt>
+              <dd className="mt-1 text-offwhite/80">None. CIG publishes no active or concurrent player numbers.</dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-offwhite">The 6.5 million figure</dt>
+              <dd className="mt-1 text-offwhite/80">All-time RSI accounts on the funding tracker, not active players.</dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-offwhite">Estimate sites</dt>
+              <dd className="mt-1 text-offwhite/80">About 13,000 to 63,000, a 5x spread, with no stated method.</dd>
+            </div>
+          </dl>
+          <p className="mt-4 text-xs text-muted">
+            Still in active development: the live build is Alpha 4.10.3, released November 12, 2026.
+          </p>
+        </div>
       </section>
 
       <section className="mx-auto mt-12 grid max-w-4xl gap-10 px-4 sm:px-6">

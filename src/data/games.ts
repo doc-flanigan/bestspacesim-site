@@ -12,10 +12,15 @@ export type Game = {
   freeToTry: boolean;
   priceUSD: number | null;
   priceLabel: string;
+  /** Short dated price for comparison tables, and where it was read. */
+  priceShort: string;
+  priceSource: { label: string; url: string };
+  /** Date the price was read at priceSource; omit when no price was read. */
+  priceRead?: string;
   released: string;
   developer: string;
   /** Optional real gameplay screenshot for the ranking card thumbnail. */
-  image?: { src: string; alt: string };
+  image?: { src: string; alt: string; credit?: string };
   features: {
     livingUniverse: 'yes' | 'partial' | 'no';
     fpsCombat: 'yes' | 'partial' | 'no';
@@ -52,7 +57,14 @@ export const GAMES: Game[] = [
     singleplayer: false,
     freeToTry: true,
     priceUSD: 60,
-    priceLabel: 'First Flight Pack on RSI store · Free during Free Fly events',
+    priceLabel:
+      'First Flight Pack: $60 list, $45 on sale on the RSI store (read Dec 2, 2026) · free during Free Fly events',
+    priceShort: '$45 on sale ($60 list)',
+    priceSource: {
+      label: 'RSI store, First Flight Pack',
+      url: 'https://robertsspaceindustries.com/en/pledge/Packages/Star-Citizen-First-Flight-Pack',
+    },
+    priceRead: 'December 2, 2026',
     released: '2012 (alpha, ongoing)',
     developer: 'Cloud Imperium Games',
     image: {
@@ -91,10 +103,18 @@ export const GAMES: Game[] = [
     multiplayer: true,
     singleplayer: true,
     freeToTry: false,
-    priceUSD: 20,
-    priceLabel: '~$20 on Steam · sales frequent',
+    priceUSD: 25,
+    priceLabel: '$24.99 list on Steam ($9.99 on sale when read Dec 2, 2026)',
+    priceShort: '$24.99 list ($9.99 on sale)',
+    priceSource: { label: 'Steam', url: 'https://store.steampowered.com/app/359320/' },
+    priceRead: 'December 2, 2026',
     released: '2014',
     developer: 'Frontier Developments',
+    image: {
+      src: '/images/screenshots/elite-dangerous-steam.jpg',
+      alt: 'Elite Dangerous — a ship flying past an orbital station',
+      credit: 'Official screenshot from Frontier Developments, via Steam',
+    },
     features: {
       livingUniverse: 'partial',
       fpsCombat: 'partial',
@@ -128,9 +148,17 @@ export const GAMES: Game[] = [
     singleplayer: true,
     freeToTry: false,
     priceUSD: 60,
-    priceLabel: '$60 · regular sales',
+    priceLabel: '$59.99 on Steam (read Dec 2, 2026)',
+    priceShort: '$59.99',
+    priceSource: { label: 'Steam', url: 'https://store.steampowered.com/app/275850/' },
+    priceRead: 'December 2, 2026',
     released: '2016',
     developer: 'Hello Games',
+    image: {
+      src: '/images/screenshots/no-mans-sky-steam.jpg',
+      alt: "No Man's Sky — starships in a dogfight over an ocean planet",
+      credit: 'Official screenshot from Hello Games, via Steam',
+    },
     features: {
       livingUniverse: 'partial',
       fpsCombat: 'partial',
@@ -165,8 +193,15 @@ export const GAMES: Game[] = [
     freeToTry: true,
     priceUSD: 0,
     priceLabel: 'Free-to-play · paid sub Omega tier',
+    priceShort: 'Free-to-play (optional Omega subscription)',
+    priceSource: { label: 'EVE Online', url: 'https://www.eveonline.com/' },
     released: '2003',
     developer: 'CCP Games',
+    image: {
+      src: '/images/screenshots/eve-online-steam.jpg',
+      alt: 'EVE Online — a ship accelerating away from a swirling nebula',
+      credit: 'Official screenshot from the EVE Online Steam page',
+    },
     features: {
       livingUniverse: 'yes',
       fpsCombat: 'no',
@@ -200,9 +235,17 @@ export const GAMES: Game[] = [
     singleplayer: true,
     freeToTry: false,
     priceUSD: 50,
-    priceLabel: '$50 base · expansions sold separately',
+    priceLabel: '$49.99 base on Steam (read Dec 2, 2026) · expansions sold separately',
+    priceShort: '$49.99 base',
+    priceSource: { label: 'Steam', url: 'https://store.steampowered.com/app/392160/' },
+    priceRead: 'December 2, 2026',
     released: '2018',
     developer: 'Egosoft',
+    image: {
+      src: '/images/screenshots/x4-foundations-steam.jpg',
+      alt: "X4: Foundations — a pilot's cockpit view of an asteroid field",
+      credit: 'Official screenshot from Egosoft, via Steam',
+    },
     features: {
       livingUniverse: 'partial',
       fpsCombat: 'no',
@@ -235,10 +278,18 @@ export const GAMES: Game[] = [
     multiplayer: false,
     singleplayer: true,
     freeToTry: false,
-    priceUSD: 70,
-    priceLabel: '$70 · on Game Pass',
+    priceUSD: 50,
+    priceLabel: '$49.99 on Steam (read Dec 2, 2026) · on Game Pass',
+    priceShort: '$49.99',
+    priceSource: { label: 'Steam', url: 'https://store.steampowered.com/app/1716740/' },
+    priceRead: 'December 2, 2026',
     released: '2023',
     developer: 'Bethesda Game Studios',
+    image: {
+      src: '/images/screenshots/starfield-steam.jpg',
+      alt: 'Starfield — a pilot in a spacesuit looking out of a cockpit at a planet',
+      credit: 'Official screenshot from Bethesda, via Steam',
+    },
     features: {
       livingUniverse: 'no',
       fpsCombat: 'yes',

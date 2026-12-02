@@ -29,7 +29,7 @@ const faqs = [
   },
   {
     q: 'Can you try Star Citizen for free?',
-    a: 'Yes. Cloud Imperium runs Free Fly events several times a year. In 2026 there were five: Coramor in February, Captains of Industry in April, DefenseCon in May, Foundation Festival from late July and the Intergalactic Aerospace Expo (IAE) in November. During an event, anyone with a free RSI account gets a loaner ship plus a daily rotating ship roster to try, no purchase required. Between events, playing requires the one starter package RSI sells, the First Flight Pack ($60 list, often on sale for $45, as of October 2026).',
+    a: 'Yes. Cloud Imperium runs Free Fly events several times a year. In 2026 there were five: Coramor in February, Captains of Industry in April, DefenseCon in May, Foundation Festival from late July and the Intergalactic Aerospace Expo (IAE) in November. During an event, anyone with a free RSI account gets a loaner ship plus a daily rotating ship roster to try, no purchase required. Between events, playing requires the one starter package RSI sells, the First Flight Pack ($60 list, $45 on sale on the RSI store when read on December 2, 2026).',
   },
   {
     q: 'What should you compare before choosing a space sim?',
@@ -120,8 +120,8 @@ export default function HomePage() {
             Ready to try it? Here&apos;s where to start.
           </h2>
           <p className="mb-4" style={{ color: '#7a8f7d' }}>
-            Updated October 2026: RSI now sells one starter package, the{' '}
-            <strong style={{ color: '#eef2ee' }}>Star Citizen First Flight Pack</strong> ($60 list, $45 on sale as of October 2026).
+            Since October 2026, RSI has sold one starter package, the{' '}
+            <strong style={{ color: '#eef2ee' }}>Star Citizen First Flight Pack</strong> ($60 list, $45 on sale on the RSI store when read on December 2, 2026).
             It includes the game, an Aurora Mk II starter ship, six months of insurance, and 10,000 UEC.
             It also gives you 30-day loaner access to three more starter ships, so you can try mining,
             salvage and cargo hauling before you pick a ship to buy later.
@@ -133,7 +133,7 @@ export default function HomePage() {
                   src: '/images/screenshots/aurora-mr.jpg',
                   alt: 'RSI Aurora light starter ship on a landing pad',
                   caption:
-                    'The Aurora is the starter ship in the First Flight Pack, $45 on sale ($60 list) as of October 2026 (earlier Aurora MR model shown).',
+                    'The Aurora is the starter ship in the First Flight Pack, $45 on sale ($60 list) when read on December 2, 2026 (earlier Aurora MR model shown).',
                   width: 1820,
                   height: 1024,
                 },
@@ -274,7 +274,7 @@ function Rankings() {
             The 2026 rankings
           </h2>
           <p className="mt-2 max-w-xl text-offwhite/75">
-            Six space sims, ranked. Click into any title to compare features
+            Six space sims, ranked by the site owner&apos;s editorial opinion, not a formula. Click into any title to compare features
             head-to-head.
           </p>
         </div>

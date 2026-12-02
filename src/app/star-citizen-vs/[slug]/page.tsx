@@ -3,13 +3,23 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CTAButton } from '@/components/CTAButton';
 import { SecondaryButton } from '@/components/SecondaryButton';
-import { ScoreBadge } from '@/components/ScoreBadge';
 import { BreadcrumbsJsonLd } from '@/components/BreadcrumbsJsonLd';
 import { PageSources } from '@/components/PageSources';
 import { GAMES, type Game } from '@/data/games';
 import { HUB_URL } from '@/lib/links';
 
 const SC = GAMES.find((g) => g.id === 'star-citizen')!;
+
+// One date for every "as of" on these pages. Live build: ledger claim
+// current-alpha-version-4-10-3. Prices: read from each priceSource on this date.
+const UPDATED = 'December 2, 2026';
+const LIVE_BUILD = 'Alpha 4.10.3';
+const LIVE_BUILD_DATE = 'November 12, 2026';
+
+// Plain link for signup and new-player-bonus questions. Network rule: only
+// dayonecitizen.com/referral-code targets the referral term, so this site never
+// puts that term in a heading or title (SEO & AEO Desk, 2026-12-02).
+const SIGNUP_HELP_URL = 'https://dayonecitizen.com/referral-code';
 
 function opponentBySlug(slug: string): Game | undefined {
   return GAMES.find((g) => g.id === slug && g.id !== 'star-citizen');
@@ -18,12 +28,108 @@ function opponentBySlug(slug: string): Game | undefined {
 // Per-matchup answer-first title, snippet and lead (Grok audit 2026-12-01,
 // item 5: /star-citizen-vs/starfield had 221 impressions, 0 clicks, position ~9).
 // `title` is absolute (no site suffix) so it fits in the result.
+// Do NOT add elite-dangerous here: its default title already earns the clicks
+// for the "star citizen vs elite dangerous 2026" queries (SEO & AEO Desk,
+// 2026-12-02). Its answer block lives in MATCHUP_DEPTH instead.
 const VS_OVERRIDES: Record<string, { title: string; description: string; lead: string }> = {
   starfield: {
     title: 'Star Citizen vs Starfield: Sim Universe or Solo RPG? (2026)',
     description:
       'Short answer: Starfield is a finished single-player RPG; Star Citizen is a seamless online space sim, still in alpha. Which to pick, and why.',
     lead: 'Short answer: play Starfield if you want a finished single-player Bethesda RPG with quests, companions and a story. Play Star Citizen if you want to fly every step from a planet surface to orbit, in an online universe shared with other players. Starfield is the polished game today; Star Citizen is still in alpha, and you can try it free during a Free Fly event.',
+  },
+  'x4-foundations': {
+    title: 'X4 Foundations vs Star Citizen: Solo Empire or Online Sim? (2026)',
+    description:
+      'Short answer: X4 is a single-player sandbox where you build a trade and war empire; Star Citizen is an online space sim you fly and walk in first person, still in alpha.',
+    lead: 'Short answer: play X4: Foundations if you want a single-player sandbox where you grow from one ship to running stations, trade routes and whole fleets, with mod support. Play Star Citizen if you want to fly, land, walk and fight in first person in an online universe shared with other players. X4 is a finished game; Star Citizen is still in alpha, and a free account can play it during a Free Fly event.',
+  },
+};
+
+type GoalRow = { goal: string; sc: string; opp: string };
+type Depth = {
+  /** Answer block for matchups that keep their default title (no override). */
+  lead?: string;
+  pickSc: string[];
+  pickOpp: string[];
+  byGoal: GoalRow[];
+};
+
+// Decision sections, built only from facts we can source: the claims ledger
+// for Star Citizen, Steam store data (read 2026-12-02) and the game data in
+// src/data/games.ts for the other game. Competitor-driven (starcitizenreferrals.com,
+// theimpound.com vs-Elite pages), but organised by what the player wants, not padded.
+const MATCHUP_DEPTH: Record<string, Depth> = {
+  'elite-dangerous': {
+    lead: `Short answer: pick Elite Dangerous if you want a finished, stable space sim with a 1:1 scale Milky Way to explore, a Solo mode, and a low price ($24.99 list on Steam, $9.99 on sale when we checked on ${UPDATED}). Pick Star Citizen if you want to fly, land, walk and fight in one seamless online world shared with other players, and you can live with alpha bugs. Star Citizen runs only on Windows PC, and a free account can play it during a Free Fly event.`,
+    pickSc: [
+      'You want to leave your seat, walk through your ship and step out onto a moon or into a city, with no loading screen between space and the surface.',
+      'You want on-foot FPS combat and ship combat in the same game.',
+      'You want to play alongside other people in one persistent universe. Three star systems are live: Stanton, Pyro and Nyx.',
+      'You want to try it before you pay: during a Free Fly event, a free account can play the full game.',
+      `You can live with alpha software. The live build is ${LIVE_BUILD}, and features still change from patch to patch.`,
+    ],
+    pickOpp: [
+      'You want to explore a 1:1 scale Milky Way: far more places than Star Citizen’s three live systems.',
+      'You want a finished game with a stable client, not an alpha.',
+      'You want to play alone: Elite has a Solo mode as well as open multiplayer.',
+      `You want the cheaper start: $24.99 list on Steam ($9.99 on sale on ${UPDATED}), against $45 on sale ($60 list) for Star Citizen’s First Flight Pack.`,
+      'You care more about flight and long trips than about on-foot play. Elite’s on-foot content (Odyssey) feels added on.',
+    ],
+    byGoal: [
+      { goal: 'Exploring', sc: 'Three live systems (Stanton, Pyro, Nyx), with planets and moons you can land on', opp: 'A 1:1 scale Milky Way, with planetary landings' },
+      { goal: 'Playing alone', sc: 'Online only; you can fly solo, but always in the shared universe', opp: 'Solo mode, or open multiplayer' },
+      { goal: 'Playing with friends', sc: 'Crew one ship together in the same persistent universe', opp: 'Supported, but player-to-player play is thinner than the galaxy’s size suggests' },
+      { goal: 'Fighting on foot', sc: 'Yes, FPS combat is part of the core game', opp: 'Partly, through the Odyssey content' },
+      { goal: 'Game state', sc: `Alpha (live build ${LIVE_BUILD}, ${LIVE_BUILD_DATE})`, opp: 'Released 2014' },
+      { goal: 'Platform', sc: 'Windows PC only, through the RSI Launcher', opp: 'Windows PC on Steam' },
+    ],
+  },
+  starfield: {
+    pickSc: [
+      'You want to fly from orbit to the ground yourself, with no loading screen between space and a planet’s surface.',
+      'You want to play with other people in one persistent online universe.',
+      'You want a player-driven economy and careers like mining, hauling and salvage.',
+      'You want to try it before you pay: during a Free Fly event, a free account can play the full game.',
+      `You can live with alpha software. The live build is ${LIVE_BUILD}.`,
+    ],
+    pickOpp: [
+      'You want a finished single-player RPG with quests, companions and a story.',
+      'You like designing ships: Starfield’s ship builder is one of its strengths.',
+      'You want mods.',
+      'You play on Xbox or have Game Pass. Star Citizen is Windows PC only and is not on Game Pass.',
+      'You don’t mind loading screens between space and planet surfaces.',
+    ],
+    byGoal: [
+      { goal: 'Story', sc: 'No main story campaign in the online game', opp: 'A full single-player RPG campaign' },
+      { goal: 'Playing with friends', sc: 'Same persistent online universe', opp: 'Single-player only' },
+      { goal: 'Space to surface', sc: 'Seamless, no loading screens', opp: 'Loading screens between space and the surface' },
+      { goal: 'Game state', sc: `Alpha (live build ${LIVE_BUILD}, ${LIVE_BUILD_DATE})`, opp: 'Released 2023' },
+      { goal: 'Platform', sc: 'Windows PC only, through the RSI Launcher', opp: 'Windows PC on Steam, Xbox, Game Pass' },
+    ],
+  },
+  'x4-foundations': {
+    pickSc: [
+      'You want to fly one ship in first person, walk around it, and fight on foot.',
+      'You want to land on planets and moons without a loading screen.',
+      'You want to play with other people in one persistent online universe.',
+      'You want to try it before you pay: during a Free Fly event, a free account can play the full game.',
+      `You can live with alpha software. The live build is ${LIVE_BUILD}.`,
+    ],
+    pickOpp: [
+      'You want to play alone, at your own pace: X4 is single-player only.',
+      'You want to run an empire: build stations, set up trade, and command whole fleets.',
+      'You want strong mod support.',
+      'You play on Linux: X4’s Steam version runs on Windows and Linux. Star Citizen is Windows only.',
+      'You want a finished game rather than an alpha.',
+    ],
+    byGoal: [
+      { goal: 'Scale of play', sc: 'One pilot, or one crew on a bigger ship', opp: 'From one ship up to an empire of stations and fleets' },
+      { goal: 'Playing with friends', sc: 'Same persistent online universe', opp: 'Single-player only' },
+      { goal: 'Planetary landing', sc: 'Seamless landings on planets and moons', opp: 'No' },
+      { goal: 'Game state', sc: `Alpha (live build ${LIVE_BUILD}, ${LIVE_BUILD_DATE})`, opp: 'Released 2018' },
+      { goal: 'Platform', sc: 'Windows PC only, through the RSI Launcher', opp: 'Windows and Linux on Steam' },
+    ],
   },
 };
 
@@ -62,31 +168,53 @@ function Mark({ v }: { v: 'yes' | 'partial' | 'no' }) {
   return <span className="text-muted">— No</span>;
 }
 
-function price(g: Game) {
-  if (g.id === 'star-citizen') return '$45 on sale ($60 list)';
-  return g.priceUSD === 0 ? 'Free-to-play' : g.priceUSD ? `~$${g.priceUSD}` : '—';
+function PriceCell({ g }: { g: Game }) {
+  return (
+    <>
+      {g.priceShort}
+      <span className="block text-xs text-muted">
+        <a href={g.priceSource.url} target="_blank" rel="noopener noreferrer" className="hover:text-offwhite">
+          {g.priceSource.label}
+        </a>
+        {g.priceRead ? `, read ${g.priceRead}` : ''}
+      </span>
+    </>
+  );
+}
+
+function lc(s: string) {
+  return s.charAt(0).toLowerCase() + s.slice(1);
 }
 
 export default function VersusPage({ params }: { params: { slug: string } }) {
   const opp = opponentBySlug(params.slug);
   if (!opp) notFound();
 
+  const override = VS_OVERRIDES[opp.id];
+  const depth = MATCHUP_DEPTH[opp.id];
+  const lead = override?.lead ?? depth?.lead;
+
+  const oppPrice =
+    opp.priceUSD === 0
+      ? `${opp.title} is free-to-play, with an optional paid Omega subscription.`
+      : `${opp.title} is ${opp.priceShort} on ${opp.priceSource.label}${opp.priceRead ? ` (read ${opp.priceRead})` : ''}.`;
+
   const faqs = [
     {
       q: `Is Star Citizen better than ${opp.title}?`,
-      a: `It depends on what you want. Star Citizen scores ${SC.score.toFixed(1)}/10 here for the deepest living universe — seamless flight, FPS, and a player economy in one shared world. ${opp.title} (${opp.score.toFixed(1)}/10) wins for ${opp.bestFor.replace(/\.$/, '')}. If you want scale and immersion, Star Citizen; if you want ${opp.title}'s strengths, pick it.`,
+      a: `It depends on what you want. Star Citizen is the deeper living universe: seamless flight, FPS combat and a player economy in one shared world, but it is still in alpha. ${opp.title} is the better pick for ${lc(opp.bestFor).replace(/\.$/, '')}.`,
     },
     {
       q: `Is ${opp.title} or Star Citizen worth it in 2026?`,
-      a: `Both are worth it for different players. Star Citizen is the pick if you want an ambitious, evolving universe and can tolerate alpha rough edges. ${opp.title} is the safer, more finished choice for ${opp.bestFor.charAt(0).toLowerCase()}${opp.bestFor.slice(1)}`,
+      a: `Both are worth it for different players. Star Citizen is the pick if you want an ambitious, evolving universe and can tolerate alpha rough edges (the live build is ${LIVE_BUILD}). ${opp.title} is the safer, more finished choice for ${lc(opp.bestFor)}`,
     },
     {
       q: `Which is cheaper, Star Citizen or ${opp.title}?`,
-      a: `${opp.title} is ${price(opp)} (${opp.priceLabel}). Star Citizen's one starter package, the First Flight Pack, is $45 on sale ($60 list price, as of October 2026), but you can play the full game free during Free Fly events — so trying Star Citizen can cost nothing.`,
+      a: `${oppPrice} Star Citizen's one starter package, the First Flight Pack, is $45 on sale ($60 list) on the RSI store, read ${UPDATED}. During a Free Fly event a free account can play Star Citizen at no cost, so trying it can cost nothing.`,
     },
     {
       q: 'Can you play Star Citizen for free?',
-      a: 'Yes. Cloud Imperium runs Free Fly events several times a year. In 2026 there were five: Coramor in February, Captains of Industry in April, DefenseCon in May, Foundation Festival from late July and the Intergalactic Aerospace Expo (IAE) in November. During each window, anyone with a free account can play the full game at no cost. A referral code adds a 50,000 UEC signup bonus.',
+      a: 'Yes, during a Free Fly event. Cloud Imperium runs them several times a year. In 2026 there were five: Coramor in February, Captains of Industry in April, DefenseCon in May, Foundation Festival from late July and the Intergalactic Aerospace Expo (IAE) in November. During each window, anyone with a free account can play the full game at no cost. Outside an event, playing needs a game package.',
     },
   ];
 
@@ -124,9 +252,13 @@ export default function VersusPage({ params }: { params: { slug: string } }) {
         <h1 className="mt-3 text-balance font-display text-4xl font-semibold leading-tight text-offwhite sm:text-5xl md:text-6xl">
           Star Citizen vs {opp.title}
         </h1>
-        {VS_OVERRIDES[opp.id] && (
+        <p className="mt-4 text-sm text-muted">
+          Updated {UPDATED} · Star Citizen live build: {LIVE_BUILD} (released {LIVE_BUILD_DATE}) ·
+          Prices read {UPDATED} from the stores linked in the table
+        </p>
+        {lead && (
           <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-offwhite/85 sm:text-lg">
-            {VS_OVERRIDES[opp.id].lead}
+            {lead}
           </p>
         )}
 
@@ -137,18 +269,44 @@ export default function VersusPage({ params }: { params: { slug: string } }) {
           <p className="mt-3 text-pretty text-base leading-relaxed text-offwhite/90 sm:text-lg">
             <strong className="text-offwhite">Choose Star Citizen</strong> if you want the
             most ambitious living universe in the genre — seamless flight, FPS, and a shared
-            player economy in one world (it scores {SC.score.toFixed(1)}/10).{' '}
-            <strong className="text-offwhite">Choose {opp.title}</strong> ({opp.score.toFixed(1)}/10)
-            if you want {opp.bestFor.charAt(0).toLowerCase()}{opp.bestFor.slice(1)}
+            player economy in one world, still in alpha.{' '}
+            <strong className="text-offwhite">Choose {opp.title}</strong> if you want{' '}
+            {lc(opp.bestFor)}
           </p>
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <span className="text-xs text-muted">Star Citizen</span>
-            <ScoreBadge score={SC.score} rank={SC.rank} />
-            <span className="text-xs text-muted">· {opp.title}</span>
-            <ScoreBadge score={opp.score} rank={opp.rank} />
-          </div>
+          <p className="mt-4 text-sm text-offwhite/70">
+            No score on this page. The scores on our rankings are the site owner&apos;s
+            editorial opinion, not a formula, so this matchup is decided on the facts in
+            the table and the lists below.
+          </p>
         </div>
       </section>
+
+      {depth && (
+        <section className="mx-auto mt-12 max-w-4xl px-4 sm:px-6">
+          <div className="grid gap-6 md:grid-cols-2">
+            <div className="rounded-2xl border border-purple/40 bg-greenMid/30 p-6">
+              <h2 className="font-display text-xl font-semibold text-offwhite">
+                Pick Star Citizen if…
+              </h2>
+              <ul className="mt-3 space-y-2 text-sm leading-relaxed text-offwhite/90">
+                {depth.pickSc.map((p) => (
+                  <li key={p} className="flex gap-2"><span aria-hidden className="text-purple">→</span><span>{p}</span></li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-2xl border border-greenMid bg-greenMid/30 p-6">
+              <h2 className="font-display text-xl font-semibold text-offwhite">
+                Pick {opp.title} if…
+              </h2>
+              <ul className="mt-3 space-y-2 text-sm leading-relaxed text-offwhite/90">
+                {depth.pickOpp.map((p) => (
+                  <li key={p} className="flex gap-2"><span aria-hidden className="text-purple">→</span><span>{p}</span></li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Feature comparison table */}
       <section className="mx-auto mt-12 max-w-4xl px-4 sm:px-6">
@@ -184,8 +342,8 @@ export default function VersusPage({ params }: { params: { slug: string } }) {
               </tr>
               <tr className="border-b border-greenMid/40">
                 <td className="px-4 py-3 text-offwhite/85">Price</td>
-                <td className="px-4 py-3 text-offwhite/85">{price(SC)}</td>
-                <td className="px-4 py-3 text-offwhite/85">{price(opp)}</td>
+                <td className="px-4 py-3 text-offwhite/85"><PriceCell g={SC} /></td>
+                <td className="px-4 py-3 text-offwhite/85"><PriceCell g={opp} /></td>
               </tr>
               <tr>
                 <td className="px-4 py-3 text-offwhite/85">Released</td>
@@ -195,7 +353,39 @@ export default function VersusPage({ params }: { params: { slug: string } }) {
             </tbody>
           </table>
         </div>
+        <p className="mt-3 text-xs text-muted">
+          Prices change with sales. Star Citizen&apos;s First Flight Pack is the one game
+          package RSI sells; it includes the game and an Aurora Mk II starter ship.
+        </p>
       </section>
+
+      {depth && (
+        <section className="mx-auto mt-12 max-w-4xl px-4 sm:px-6">
+          <h2 className="font-display text-2xl font-semibold text-offwhite sm:text-3xl">
+            By what you want to do
+          </h2>
+          <div className="mt-5 overflow-x-auto rounded-2xl border border-greenMid">
+            <table className="w-full text-left text-sm">
+              <thead>
+                <tr className="border-b border-greenMid bg-greenMid/40 text-xs uppercase tracking-wider text-offwhite/70">
+                  <th className="px-4 py-3">If you want…</th>
+                  <th className="px-4 py-3">Star Citizen</th>
+                  <th className="px-4 py-3">{opp.title}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {depth.byGoal.map((r, i) => (
+                  <tr key={r.goal} className={i < depth.byGoal.length - 1 ? 'border-b border-greenMid/40' : ''}>
+                    <td className="px-4 py-3 font-semibold text-offwhite/90">{r.goal}</td>
+                    <td className="px-4 py-3 text-offwhite/85">{r.sc}</td>
+                    <td className="px-4 py-3 text-offwhite/85">{r.opp}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
 
       {/* Pros / cons of each */}
       <section className="mx-auto mt-12 max-w-4xl px-4 sm:px-6">
@@ -221,20 +411,22 @@ export default function VersusPage({ params }: { params: { slug: string } }) {
         </div>
       </section>
 
-      {/* Which should you play */}
-      <section className="mx-auto mt-12 max-w-4xl px-4 sm:px-6">
-        <h2 className="font-display text-2xl font-semibold text-offwhite sm:text-3xl">
-          Which should you play?
-        </h2>
-        <div className="mt-4 space-y-4 text-base leading-relaxed text-offwhite/85">
-          <p>
-            <strong className="text-offwhite">Pick Star Citizen</strong> if you want {SC.bestFor.charAt(0).toLowerCase()}{SC.bestFor.slice(1)} And because Free Fly events let you play the full game for free, you can test that ambition before spending a cent.
-          </p>
-          <p>
-            <strong className="text-offwhite">Pick {opp.title}</strong> if you want {opp.bestFor.charAt(0).toLowerCase()}{opp.bestFor.slice(1)}
-          </p>
-        </div>
-      </section>
+      {/* Which should you play (matchups without a pick-if section) */}
+      {!depth && (
+        <section className="mx-auto mt-12 max-w-4xl px-4 sm:px-6">
+          <h2 className="font-display text-2xl font-semibold text-offwhite sm:text-3xl">
+            Which should you play?
+          </h2>
+          <div className="mt-4 space-y-4 text-base leading-relaxed text-offwhite/85">
+            <p>
+              <strong className="text-offwhite">Pick Star Citizen</strong> if you want {lc(SC.bestFor)} And because Free Fly events let you play the full game for free, you can test that ambition before spending a cent.
+            </p>
+            <p>
+              <strong className="text-offwhite">Pick {opp.title}</strong> if you want {lc(opp.bestFor)}
+            </p>
+          </div>
+        </section>
+      )}
 
       {/* CTA */}
       <section className="mx-auto mt-16 max-w-4xl px-4 sm:px-6">
@@ -254,13 +446,18 @@ export default function VersusPage({ params }: { params: { slug: string } }) {
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-purple">Want to try Star Citizen?</p>
             <h2 className="mt-2 font-display text-2xl font-semibold text-offwhite sm:text-3xl">
-              Play free with referral STAR-GCQJ-N6NC
+              Create a free account
             </h2>
             <p className="mt-3 text-offwhite/80">
-              Use the referral code at signup for a 50,000 UEC bonus. Free accounts work too — and Free Fly events let you play at no cost.
+              A free RSI account gets the 50,000 UEC new-player bonus. Playing needs a game
+              package, except during a Free Fly event, when a free account can play at no cost.{' '}
+              <a href={SIGNUP_HELP_URL} target="_blank" rel="noopener noreferrer" className="text-purple hover:text-purple-dark">
+                How signup and the bonus work
+              </a>
+              .
             </p>
             <div className="mt-5">
-              <CTAButton trackingLabel={`vs-${opp.id}`}>Try Star Citizen Free</CTAButton>
+              <CTAButton trackingLabel={`vs-${opp.id}`}>Create an account</CTAButton>
             </div>
           </div>
         </div>

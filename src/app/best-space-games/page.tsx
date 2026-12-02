@@ -14,6 +14,16 @@ export const metadata = {
 
 const ranked = [...GAMES].sort((a, b) => a.rank - b.rank);
 
+// Decision shortcuts built only from the game data in src/data/games.ts.
+const PICKS = [
+  { want: 'A living online universe', game: 'Star Citizen', href: '/star-citizen', why: 'seamless flight, on-foot play and a shared world, still in alpha. Free during Free Fly events.' },
+  { want: 'Pure flight and exploration', game: 'Elite Dangerous', href: '/star-citizen-vs/elite-dangerous', why: 'a 1:1 scale Milky Way and a finished, stable game.' },
+  { want: 'A relaxed sandbox with friends', game: 'No Man’s Sky', href: '/star-citizen-vs/no-mans-sky', why: 'base-building, exploration and easy co-op.' },
+  { want: 'Player politics and economy', game: 'EVE Online', href: '/star-citizen-vs/eve-online', why: 'a single-shard MMO, and free-to-play to start.' },
+  { want: 'Running an empire, solo', game: 'X4: Foundations', href: '/star-citizen-vs/x4-foundations', why: 'from one ship to fleets and stations, with mods.' },
+  { want: 'A story-driven RPG', game: 'Starfield', href: '/star-citizen-vs/starfield', why: 'a finished single-player Bethesda campaign.' },
+];
+
 const faqs = [
   {
     q: 'What is the best space game in 2026?',
@@ -21,7 +31,7 @@ const faqs = [
   },
   {
     q: 'What is the best free space game?',
-    a: 'None of our top six is fully free-to-play, but Star Citizen is free during its periodic Free Fly events — no purchase required, just a free RSI account. That makes it the best way to play a AAA-scale space game for $0, when an event window is open.',
+    a: 'EVE Online is the only one of our six that is free-to-play all the time, with an optional paid Omega subscription. Star Citizen is free during its Free Fly events: a free RSI account can play the full game while an event is on, no purchase required. Outside an event, playing Star Citizen needs a game package.',
   },
   {
     q: 'What is the best single-player space game?',
@@ -91,6 +101,28 @@ export default function BestSpaceGamesPage() {
           actually worth your time, ranked — each with an honest one-line
           verdict and what it really costs.
         </p>
+        <p className="mt-3 max-w-2xl text-sm text-muted">
+          How we rank: the order and scores are the site owner&apos;s editorial opinion,
+          not a formula. Prices were read on December 2, 2026 from the RSI store and
+          Steam; sales change them often.
+        </p>
+      </section>
+
+      <section className="mx-auto mt-10 max-w-4xl px-4 sm:px-6">
+        <h2 className="font-display text-2xl font-semibold text-offwhite sm:text-3xl">
+          Quick picks by what you want
+        </h2>
+        <ul className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+          {PICKS.map((p) => (
+            <li key={p.want} className="rounded-2xl border border-greenMid bg-greenMid/30 p-4">
+              <p className="font-semibold text-offwhite">{p.want}</p>
+              <p className="mt-1 text-offwhite/80">
+                <Link href={p.href} className="text-purple hover:text-purple-dark">{p.game}</Link>
+                {' '}— {p.why}
+              </p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="mx-auto mt-12 max-w-4xl px-4 sm:px-6">
