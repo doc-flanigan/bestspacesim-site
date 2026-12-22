@@ -74,7 +74,7 @@ const faqs = [
   },
   {
     q: 'Is Star Citizen dead or dying in 2026?',
-    a: 'The verifiable signals say no: the public funding tracker crossed $1 billion on May 24, 2026, from over 6.5 million backer accounts, and the live alpha keeps shipping patches (the current live build is Alpha 4.10.3, released November 12, 2026). Community consensus is that servers feel populated. But no official player count exists, so no one can prove a population figure in either direction.',
+    a: 'The verifiable signals say no: the public funding tracker crossed $1 billion on May 24, 2026, from over 6.5 million backer accounts, and the live alpha keeps shipping patches (the current live build is Alpha 5.0, released December 18, 2026). Community consensus is that servers feel populated. But no official player count exists, so no one can prove a population figure in either direction.',
   },
 ];
 
@@ -157,7 +157,7 @@ export default function PlayerCountPage() {
             </div>
           </dl>
           <p className="mt-4 text-xs text-muted">
-            Still in active development: the live build is Alpha 4.10.3, released November 12, 2026.
+            Still in active development: the live build is Alpha 5.0, released December 18, 2026.
           </p>
         </div>
       </section>

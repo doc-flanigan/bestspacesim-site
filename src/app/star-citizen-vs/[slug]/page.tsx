@@ -13,8 +13,8 @@ const SC = GAMES.find((g) => g.id === 'star-citizen')!;
 // One date for every "as of" on these pages. Live build: ledger claim
 // current-alpha-version-4-10-3. Prices: read from each priceSource on this date.
 const UPDATED = 'December 2, 2026';
-const LIVE_BUILD = 'Alpha 4.10.3';
-const LIVE_BUILD_DATE = 'November 12, 2026';
+const LIVE_BUILD = 'Alpha 5.0';
+const LIVE_BUILD_DATE = 'December 18, 2026';
 
 // Plain link for signup and new-player-bonus questions. Network rule: only
 // dayonecitizen.com/referral-code targets the referral term, so this site never
