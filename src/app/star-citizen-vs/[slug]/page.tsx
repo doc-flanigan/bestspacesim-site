@@ -7,14 +7,16 @@ import { BreadcrumbsJsonLd } from '@/components/BreadcrumbsJsonLd';
 import { PageSources } from '@/components/PageSources';
 import { GAMES, type Game } from '@/data/games';
 import { HUB_URL } from '@/lib/links';
+import { LIVE_BUILD as LIVE_BUILD_INFO } from '@/data/live-build';
 
 const SC = GAMES.find((g) => g.id === 'star-citizen')!;
 
 // One date for every "as of" on these pages. Live build: ledger claim
 // current-alpha-version-4-10-3. Prices: read from each priceSource on this date.
 const UPDATED = 'December 2, 2026';
-const LIVE_BUILD = 'Alpha 4.10.3';
-const LIVE_BUILD_DATE = 'November 12, 2026';
+// Read from the site-wide constant (src/data/live-build.ts).
+const LIVE_BUILD = `Alpha ${LIVE_BUILD_INFO.version}`;
+const LIVE_BUILD_DATE = LIVE_BUILD_INFO.released;
 
 // Plain link for signup and new-player-bonus questions. Network rule: only
 // dayonecitizen.com/referral-code targets the referral term, so this site never

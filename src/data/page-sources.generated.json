@@ -60,13 +60,11 @@
     ],
     "/is-star-citizen-a-scam": [
       {
-        "id": "current-alpha-version-4-10-3",
-        "claim": "The current live Star Citizen build is Alpha 4.10.3, released November 12, 2026 as build 4.10.3-LIVE.13165946; its release notes list Long Term Persistence as preserved (no wipe), with new accounts starting on 20,000 aUEC.",
+        "id": "current-alpha-version-5-0-0",
+        "claim": "The current live Star Citizen build is Alpha 5.0, released December 18, 2026 as build 5.0.0-LIVE.13459838; its release notes list Long Term Persistence as preserved, with new accounts starting on 20,000 aUEC.",
         "status": "verified",
         "sources": [
-          "https://robertsspaceindustries.com/comm-link/Patch-Notes/21429-Star-Citizen-Alpha-4103",
-          "https://robertsspaceindustries.com/patch-notes",
-          "https://status.robertsspaceindustries.com/issues/2026-11-12_live-deployment/index.html"
+          "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50"
         ]
       },
       {
@@ -134,13 +132,11 @@
         ]
       },
       {
-        "id": "current-alpha-version-4-10-3",
-        "claim": "The current live Star Citizen build is Alpha 4.10.3, released November 12, 2026 as build 4.10.3-LIVE.13165946; its release notes list Long Term Persistence as preserved (no wipe), with new accounts starting on 20,000 aUEC.",
+        "id": "current-alpha-version-5-0-0",
+        "claim": "The current live Star Citizen build is Alpha 5.0, released December 18, 2026 as build 5.0.0-LIVE.13459838; its release notes list Long Term Persistence as preserved, with new accounts starting on 20,000 aUEC.",
         "status": "verified",
         "sources": [
-          "https://robertsspaceindustries.com/comm-link/Patch-Notes/21429-Star-Citizen-Alpha-4103",
-          "https://robertsspaceindustries.com/patch-notes",
-          "https://status.robertsspaceindustries.com/issues/2026-11-12_live-deployment/index.html"
+          "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50"
         ]
       },
       {
@@ -210,13 +206,11 @@
         ]
       },
       {
-        "id": "current-alpha-version-4-10-3",
-        "claim": "The current live Star Citizen build is Alpha 4.10.3, released November 12, 2026 as build 4.10.3-LIVE.13165946; its release notes list Long Term Persistence as preserved (no wipe), with new accounts starting on 20,000 aUEC.",
+        "id": "current-alpha-version-5-0-0",
+        "claim": "The current live Star Citizen build is Alpha 5.0, released December 18, 2026 as build 5.0.0-LIVE.13459838; its release notes list Long Term Persistence as preserved, with new accounts starting on 20,000 aUEC.",
         "status": "verified",
         "sources": [
-          "https://robertsspaceindustries.com/comm-link/Patch-Notes/21429-Star-Citizen-Alpha-4103",
-          "https://robertsspaceindustries.com/patch-notes",
-          "https://status.robertsspaceindustries.com/issues/2026-11-12_live-deployment/index.html"
+          "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50"
         ]
       },
       {
@@ -260,6 +254,14 @@
       }
     ],
     "/star-citizen-player-count": [
+      {
+        "id": "current-alpha-version-5-0-0",
+        "claim": "The current live Star Citizen build is Alpha 5.0, released December 18, 2026 as build 5.0.0-LIVE.13459838; its release notes list Long Term Persistence as preserved, with new accounts starting on 20,000 aUEC.",
+        "status": "verified",
+        "sources": [
+          "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50"
+        ]
+      },
       {
         "id": "funding-one-billion-may-2026",
         "claim": "Star Citizen crossed $1 billion in total funding raised on May 24, 2026, from over 6.5 million backer accounts.",
