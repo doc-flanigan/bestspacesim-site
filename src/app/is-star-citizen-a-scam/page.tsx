@@ -186,7 +186,7 @@ export default function ScamPage() {
               <strong className="text-offwhite">Doc_Flanigan</strong>, a Star Citizen
               community member — not an anonymous content farm, and not a gold seller.
               There is nothing for sale here: no in-game currency, no accounts, no
-              "boosting" services.
+              &quot;boosting&quot; services.
             </p>
             <p>
               The one interest to disclose: this site carries the owner&apos;s referral
@@ -221,7 +221,7 @@ export default function ScamPage() {
             Verify it yourself — for free
           </h2>
           <p className="mt-3 max-w-2xl text-offwhite/80">
-            The strongest answer to "is it a scam" is playing it without spending a
+            The strongest answer to &quot;is it a scam&quot; is playing it without spending a
             dollar.{' '}
             <a href={FREE_FLY_URL} className="text-purple hover:text-purple-dark">
               freeflyevent.com tracks the next Free Fly window

@@ -1,5 +1,5 @@
 ﻿'use client';
-import { useState, useEffect, useRef } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { getRotatedReferralUrl, FALLBACK_REFERRAL_URL } from '@/lib/referral-rotator';
 
 const CTA_VARIANT_KEY = 'cta_variant';
@@ -22,6 +22,9 @@ export function getCtaVariant(): 'a' | 'b' {
   }
 }
 
+const getDefaultVariant = () => 'a' as const;
+const noopSubscribe = () => () => {};
+
 type Props = {
   children?: React.ReactNode;
   className?: string;
@@ -38,18 +41,15 @@ export function CTAButton({
   trackingLabel,
   variants,
 }: Props) {
-  const [href, setHref] = useState(FALLBACK_REFERRAL_URL);
-  const [abVariant, setAbVariant] = useState<'a' | 'b'>('a');
-  useEffect(() => {
-    setHref(getRotatedReferralUrl());
-    if (variants) setAbVariant(getCtaVariant());
-  }, [variants]);
+  // Client-only values (referral URL, sticky A/B assignment) read after hydration;
+  // the server snapshot keeps the server-rendered HTML and hydration in agreement.
+  const href = useSyncExternalStore(noopSubscribe, getRotatedReferralUrl, () => FALLBACK_REFERRAL_URL);
+  const storedVariant = useSyncExternalStore(noopSubscribe, variants ? getCtaVariant : getDefaultVariant, () => 'a' as const);
+  const abVariant = variants ? storedVariant : 'a';
 
   const variantSuffix = variants ? `~${abVariant}` : '';
 
   const linkRef = useRef<HTMLAnchorElement>(null);
-  const hrefRef = useRef(href);
-  hrefRef.current = href;
   const impressionFired = useRef(false);
 
   useEffect(() => {
@@ -61,7 +61,7 @@ export function CTAButton({
         if (!entries.some((entry) => entry.isIntersecting)) return;
         impressionFired.current = true;
         observer.disconnect();
-        const code = hrefRef.current.split('referral=')[1] ?? '';
+        const code = href.split('referral=')[1] ?? '';
         fetch('/api/log', {
           method: 'POST',
           keepalive: true,
@@ -79,7 +79,7 @@ export function CTAButton({
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [trackingLabel, variantSuffix]);
+  }, [trackingLabel, variantSuffix, href]);
 
   const sizeCls =
     size === 'lg'

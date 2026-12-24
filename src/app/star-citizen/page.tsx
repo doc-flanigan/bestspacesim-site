@@ -306,7 +306,7 @@ export default function StarCitizenPage() {
             </p>
             <div className="mt-5">
               <SecondaryButton>
-                Open the beginner's guide → dayonecitizen.com
+                Open the beginner&apos;s guide → dayonecitizen.com
               </SecondaryButton>
             </div>
           </div>

@@ -84,7 +84,7 @@ export default function HomePage() {
             </h1>
             <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-offwhite/80 sm:text-lg">
               We tested the heavyweights — Star Citizen, Elite Dangerous, No
-              Man's Sky, EVE Online, X4: Foundations, and Starfield — and
+              Man&apos;s Sky, EVE Online, X4: Foundations, and Starfield — and
               ranked them honestly. One stands above the rest if you want a
               real living universe.
             </p>

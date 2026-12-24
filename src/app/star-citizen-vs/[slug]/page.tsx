@@ -139,8 +139,9 @@ export function generateStaticParams() {
   return GAMES.filter((g) => g.id !== 'star-citizen').map((g) => ({ slug: g.id }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const opp = opponentBySlug(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const opp = opponentBySlug(slug);
   if (!opp) return { robots: { index: false, follow: false } };
   const o = VS_OVERRIDES[opp.id];
   const title = o?.title ?? `Star Citizen vs ${opp.title} (2026)`;
@@ -188,8 +189,9 @@ function lc(s: string) {
   return s.charAt(0).toLowerCase() + s.slice(1);
 }
 
-export default function VersusPage({ params }: { params: { slug: string } }) {
-  const opp = opponentBySlug(params.slug);
+export default async function VersusPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const opp = opponentBySlug(slug);
   if (!opp) notFound();
 
   const override = VS_OVERRIDES[opp.id];
