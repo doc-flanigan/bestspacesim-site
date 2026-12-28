@@ -3,6 +3,10 @@
 // Foundation Festival 2026 Free Fly (RSI comm-link 21211). CIG published no
 // end-of-day time — end-of-day Aug 10 UTC used. Update both dates when the
 // next Free Fly is announced; the banner hides itself outside the window.
+// Checked Dec 28, 2026: no Free Fly is active and the next one is not announced
+// (freeflyevent.com), so these dates stay in the past and the banner is hidden.
+// Keep button copy event-neutral (CTAButton default); only this banner may say
+// a Free Fly is live.
 const EVENT_START = new Date('2026-07-29T16:00:00Z');
 const EVENT_END = new Date('2026-08-10T23:59:00Z');
 

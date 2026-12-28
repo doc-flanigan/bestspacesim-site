@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { CTAButton } from '@/components/CTAButton';
 import { SecondaryButton } from '@/components/SecondaryButton';
 import { GAMES } from '@/data/games';
-import { FREE_FLY_URL } from '@/lib/links';
+import { FREE_FLY_URL, HUB_URL } from '@/lib/links';
 import { BreadcrumbsJsonLd } from '@/components/BreadcrumbsJsonLd';
 import { PageSources } from '@/components/PageSources';
 import { ScreenshotGrid } from '@/components/ScreenshotFigure';
@@ -19,12 +19,12 @@ export const metadata = {
 
 const faqs = [
   {
-    q: 'Is Star Citizen worth it in 2026?',
+    q: 'Is Star Citizen worth it right now?',
     a: `Yes, for players who want the deepest living-universe sim available and can tolerate alpha-stage bugs. Star Citizen scores 9.4/10 in our rankings — the highest of any space sim we review — because of its seamless atmospheric flight, single-shard persistent universe, and working careers like mining, hauling, salvage, and medical rescue. It is not worth it if you want a polished, finished game: the current live build is Alpha ${LIVE_BUILD.version}, and server hiccups and missing quality-of-life features are part of the deal.`,
   },
   {
     q: 'How much does Star Citizen cost to start?',
-    a: 'RSI now sells one starter package, the First Flight Pack, at $60 list and often on sale for $45 (as of October 2026). It is the minimum purchase, and it is a one-time payment — no subscription is required to play. Signing up with a referral code (like STAR-GCQJ-N6NC) adds a 50,000 UEC enlistment bonus to your account.',
+    a: 'RSI now sells one starter package, the First Flight Pack, at $60 list and often on sale for $45 (the price when read on December 28, 2026). It is the minimum purchase, and it is a one-time payment — no subscription is required to play. Signing up with a referral code (like STAR-GCQJ-N6NC) adds a 50,000 UEC enlistment bonus to your account.',
   },
   {
     q: 'Can I try Star Citizen for free before buying?',
@@ -80,18 +80,37 @@ export default function WorthItPage() {
 
       <section className="mx-auto max-w-4xl px-4 pt-12 sm:px-6 sm:pt-16">
         <p className="text-xs font-semibold uppercase tracking-[0.25em] text-purple">
-          Honest verdict · 2026
+          Honest verdict
         </p>
         <h1 className="mt-3 text-balance font-display text-4xl font-semibold leading-tight text-offwhite sm:text-5xl md:text-6xl">
-          Is Star Citizen worth it in 2026?
+          Is Star Citizen worth it?
         </h1>
-        <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-offwhite/85 sm:text-lg">
-          <strong className="text-offwhite">Short answer: yes — if you want the deepest living
-          universe in gaming and can tolerate alpha bugs; no — if you want a
-          polished, finished story.</strong> Star Citizen scores {sc.score}/10 in our
-          rankings, the highest of the six space sims we review. It is also,
-          plainly, alpha software. This page tells you which side of that line
-          you are on before you spend a dollar.
+        <div className="mt-5 max-w-2xl" data-quick-answer>
+          <h2 className="text-[11px] font-semibold uppercase tracking-wider text-purple">
+            Quick answer
+          </h2>
+          <p className="mt-2 text-pretty text-base leading-relaxed text-offwhite/90 sm:text-lg">
+            <strong className="text-offwhite">Yes, if you want the deepest living
+            universe in gaming and can live with alpha bugs. No, if you want a
+            polished, finished story.</strong> Star Citizen scores {sc.score}/10,
+            the highest of the six space sims we review. The minimum to play is
+            one $60 starter package, often on sale.
+          </p>
+        </div>
+        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <CTAButton trackingLabel="worth-it-hero">Create a Free RSI Account</CTAButton>
+          <a
+            href={HUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[28px] items-center text-sm text-purple underline underline-offset-4 hover:opacity-80"
+          >
+            New here? Read the beginner&apos;s guide
+          </a>
+        </div>
+        <p className="mt-3 max-w-2xl text-sm text-muted">
+          The account is free and comes with a 50,000 UEC bonus. Playing needs a
+          game package, except during a Free Fly event.
         </p>
       </section>
 
@@ -102,7 +121,7 @@ export default function WorthItPage() {
         <div className="mt-3 space-y-4 text-base leading-relaxed text-offwhite/85">
           <p>
             The minimum buy-in is the First Flight Pack, RSI&apos;s single starter
-            package: $60 list, $45 on sale as of October 2026. It is a one-time
+            package: $60 list, $45 on sale when read on December 28, 2026. It is a one-time
             purchase, no subscription, and it includes three 30-day loaner
             ships to try mining, salvage and cargo hauling. Everything flyable can eventually be
             earned in-game with aUEC, so the hundred-dollar ships on the store
@@ -124,7 +143,7 @@ export default function WorthItPage() {
                 src: '/images/screenshots/getting-started-add-to-cart-citizen-starter-pack.jpg',
                 alt: 'Earlier screenshot of an RSI starter pack page with the Add to cart button, before the First Flight Pack replaced it',
                 caption:
-                  'An earlier RSI store page. The First Flight Pack now replaces it: $45 on sale ($60 list) as of October 2026, a one-time purchase, no subscription.',
+                  'An earlier RSI store page. The First Flight Pack now replaces it: $45 on sale ($60 list) when read on December 28, 2026, a one-time purchase, no subscription.',
                 width: 952,
                 height: 468,
               },
@@ -227,7 +246,7 @@ export default function WorthItPage() {
             .
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <CTAButton trackingLabel="worth-it-cta">Try Star Citizen Free</CTAButton>
+            <CTAButton trackingLabel="worth-it-cta">Create a Free RSI Account</CTAButton>
             <SecondaryButton>Star Citizen Beginner&apos;s Guide</SecondaryButton>
           </div>
         </div>

@@ -63,7 +63,7 @@ export function PageSources({ route }: { route: string }) {
                     href={url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono text-xs text-purple hover:text-purple-dark hover:underline"
+                    className="inline-flex min-h-[28px] items-center font-mono text-xs text-purple hover:text-purple-dark hover:underline"
                   >
                     {sourceLabel(url)} ↗
                   </a>

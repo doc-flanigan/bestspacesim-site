@@ -21,19 +21,19 @@ const topPick = GAMES[0];
 const faqs = [
   {
     q: 'What is the best space sim?',
-    a: 'Star Citizen is our top pick for 2026, scoring 9.4/10 — the highest of the six space sims we rank (Star Citizen, Elite Dangerous, EVE Online, X4: Foundations, No Man’s Sky, and Starfield). It stands above the rest if you want a real living universe: seamless atmospheric flight, a persistent multiplayer world, and real careers like mining, hauling, salvage, and medical. Other sims do parts of this well — Star Citizen is the only one building all of it in one persistent simulation.',
+    a: 'Star Citizen is our top pick. It scores 9.4/10, the highest of the six space sims we rank. The others are Elite Dangerous, EVE Online, X4: Foundations, No Man’s Sky and Starfield. Star Citizen stands out if you want a real living universe. You get seamless atmospheric flight, a persistent multiplayer world, and careers like mining, hauling, salvage and medical. Other sims do parts of this well. Star Citizen is the only one building all of it in one persistent simulation.',
   },
   {
     q: 'Is Star Citizen worth playing?',
-    a: 'Yes — if you want the deepest living universe in gaming and can tolerate alpha-stage bugs; no — if you want a polished, finished story. Star Citizen scores 9.4/10 in our rankings, but the current build is alpha software, so server hiccups and missing quality-of-life features are part of the deal.',
+    a: 'Yes, if you want the deepest living universe in gaming and can live with alpha bugs. No, if you want a polished, finished story. Star Citizen scores 9.4/10 in our rankings, but it is still alpha software. Expect server hiccups and some missing features.',
   },
   {
     q: 'Can you try Star Citizen for free?',
-    a: 'Yes. Cloud Imperium runs Free Fly events several times a year. In 2026 there were five: Coramor in February, Captains of Industry in April, DefenseCon in May, Foundation Festival from late July and the Intergalactic Aerospace Expo (IAE) in November. During an event, anyone with a free RSI account gets a loaner ship plus a daily rotating ship roster to try, no purchase required. Between events, playing requires the one starter package RSI sells, the First Flight Pack ($60 list, $45 on sale on the RSI store when read on December 2, 2026).',
+    a: 'Yes, during a Free Fly event. Cloud Imperium runs Free Fly events several times a year. There were five in 2026. They were Coramor (February), Captains of Industry (April), DefenseCon (May), Foundation Festival (July) and the Intergalactic Aerospace Expo, or IAE (November). During an event, a free RSI account gets a loaner ship plus a daily rotation of ships to try. Between events, you need the one starter package RSI sells, the First Flight Pack. It was $45 on sale ($60 list) on the RSI store when read on December 28, 2026.',
   },
   {
     q: 'What should you compare before choosing a space sim?',
-    a: 'Compare what each game actually delivers, not what the trailers promise: a persistent living universe, cockpit-perspective ship combat, on-foot FPS combat, seamless planetary landings, a player-driven economy, co-op or multiplayer support, and mod support — plus price and whether you can try it free. Our feature-by-feature comparison table scores all six games on exactly these criteria.',
+    a: 'Compare what each game delivers, not what the trailers promise. Look at the living universe, ship combat, on-foot combat and planet landings. Then check the economy, multiplayer and mod support. Last, look at the price and whether you can try it free. Our comparison table covers all six games on these points.',
   },
 ];
 
@@ -80,25 +80,35 @@ export default function HomePage() {
               Updated {new Date().toLocaleString('en-US', { month: 'long', year: 'numeric' })}
             </p>
             <h1 className="mt-3 text-balance font-display text-4xl font-semibold leading-tight text-offwhite sm:text-5xl md:text-6xl">
-              The Best Space Sim Games in 2026
+              The Best Space Sim Games
             </h1>
             <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-offwhite/80 sm:text-lg">
-              We tested the heavyweights — Star Citizen, Elite Dangerous, No
-              Man&apos;s Sky, EVE Online, X4: Foundations, and Starfield — and
-              ranked them honestly. One stands above the rest if you want a
-              real living universe.
+              We rank six big space sims: Star Citizen, Elite Dangerous, No
+              Man&apos;s Sky, EVE Online, X4: Foundations and Starfield. Each
+              one suits a different kind of player. If you want a living online
+              universe, Star Citizen stands above the rest.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <CTAButton
                 size="lg"
                 trackingLabel="home-hero"
                 variants={{
-                  a: 'Try Star Citizen Free During Free Fly',
+                  a: 'Create a Free RSI Account',
                   b: 'Start Star Citizen — 50,000 UEC Bonus',
                 }}
               />
               <SecondaryButton size="lg" />
             </div>
+            {/* Trust line. Built only from copy already on this site: the
+                "How we rank" note on /best-space-games, "Who runs this site" on
+                /is-star-citizen-a-scam and the disclosure on /star-citizen. */}
+            <p className="mt-6 max-w-2xl text-sm leading-relaxed text-offwhite/75">
+              <strong className="text-offwhite">How we rank these:</strong> I&apos;m
+              Doc Flanigan (my in-game name), a Star Citizen community member. The
+              order and scores are my own opinion, not a formula. Prices come from
+              the RSI store and Steam, read on December 28, 2026. I earn an in-game
+              bonus if you sign up with my code, and it does not change the scores.
+            </p>
           </div>
         </div>
 
@@ -121,10 +131,10 @@ export default function HomePage() {
           </h2>
           <p className="mb-4" style={{ color: '#8b93b0' }}>
             Since October 2026, RSI has sold one starter package, the{' '}
-            <strong style={{ color: '#eef1f8' }}>Star Citizen First Flight Pack</strong> ($60 list, $45 on sale on the RSI store when read on December 2, 2026).
+            <strong style={{ color: '#eef1f8' }}>Star Citizen First Flight Pack</strong> ($60 list, $45 on sale on the RSI store when read on December 28, 2026).
             It includes the game, an Aurora Mk II starter ship, six months of insurance, and 10,000 UEC.
-            It also gives you 30-day loaner access to three more starter ships, so you can try mining,
-            salvage and cargo hauling before you pick a ship to buy later.
+            You also get 30-day loaners of three more starter ships. Use them to try mining,
+            salvage and cargo hauling before you pick your next ship.
           </p>
           <div className="mb-6">
             <ScreenshotGrid
@@ -133,7 +143,7 @@ export default function HomePage() {
                   src: '/images/screenshots/aurora-mr.jpg',
                   alt: 'RSI Aurora light starter ship on a landing pad',
                   caption:
-                    'The Aurora is the starter ship in the First Flight Pack, $45 on sale ($60 list) when read on December 2, 2026 (earlier Aurora MR model shown).',
+                    'The Aurora is the starter ship in the First Flight Pack, $45 on sale ($60 list) when read on December 28, 2026 (earlier Aurora MR model shown).',
                   width: 1820,
                   height: 1024,
                 },
@@ -210,7 +220,7 @@ function TopPick() {
         <div>
           <span className="inline-flex items-center gap-2 rounded-full border border-purple/50 bg-purple/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-purple">
             <span aria-hidden className="inline-block h-1.5 w-1.5 rounded-full bg-purple" />
-            Our top pick · 2026
+            Our top pick
           </span>
           <h2 className="mt-4 font-display text-3xl font-semibold text-offwhite sm:text-4xl">
             {topPick.title}
@@ -227,7 +237,7 @@ function TopPick() {
             ))}
           </ul>
           <div className="mt-7 flex flex-wrap gap-3">
-            <CTAButton trackingLabel="home-top-pick">Try Star Citizen Free</CTAButton>
+            <CTAButton trackingLabel="home-top-pick">Create a Free RSI Account</CTAButton>
             <SecondaryButton href="/star-citizen" external={false}>
               Read full review
             </SecondaryButton>
@@ -271,11 +281,11 @@ function Rankings() {
       <header className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="font-display text-3xl font-semibold text-offwhite sm:text-4xl">
-            The 2026 rankings
+            The rankings
           </h2>
           <p className="mt-2 max-w-xl text-offwhite/75">
-            Six space sims, ranked by the site owner&apos;s editorial opinion, not a formula. Click into any title to compare features
-            head-to-head.
+            Six space sims, ranked by the site owner&apos;s editorial opinion, not a formula. Click any title to compare
+            features.
           </p>
         </div>
         <Link
@@ -340,19 +350,19 @@ function WhyStarCitizen() {
   const reasons = [
     {
       title: 'A persistent, connected universe',
-      body: "Star Citizen runs on static server meshing — multiple servers stitched into a shared region of space, so far more players share the same world than in a traditional instanced game. The fully unified single-shard universe is still in development, but what is live already dwarfs the genre.",
+      body: "Star Citizen uses static server meshing, which joins several servers into one shared region of space. That puts far more players in the same world than a traditional instanced game. A single universe for everyone is still in development.",
     },
     {
       title: 'Seamless atmospheric flight',
-      body: 'You can fly from quantum travel through atmospheric entry to a city street or a moon cave without leaving your cockpit. Cloud Imperium calls this seamless transition a core design goal of the game — and it works in the live alpha.',
+      body: 'You can fly from deep space down to a city or a moon with no loading screen. Cloud Imperium calls this a core design goal, and it works in the live alpha.',
     },
     {
       title: 'Real careers, not just missions',
-      body: 'Mining, hauling, salvage, medical, and racing each ship as live career loops in the alpha — with their own ships, gear, and skill curves.',
+      body: 'Mining, hauling, salvage, medical and racing are all live in the alpha. Each has its own ships and gear to learn.',
     },
     {
       title: 'A temporary free-play window — when an event is on',
-      body: "Cloud Imperium runs Free Fly events several times a year. In 2026 there were five: Coramor in February, Captains of Industry in April, DefenseCon in May, Foundation Festival from late July and the Intergalactic Aerospace Expo (IAE) in November. During an event, anyone with a free RSI account gets a loaner ship plus a daily rotating ship roster to try.",
+      body: "Cloud Imperium runs Free Fly events several times a year. There were five in 2026. They were Coramor (February), Captains of Industry (April), DefenseCon (May), Foundation Festival (July) and the Intergalactic Aerospace Expo, or IAE (November). During an event, a free RSI account gets a loaner ship plus a daily rotation of ships to try.",
     },
   ];
   return (
@@ -363,9 +373,8 @@ function WhyStarCitizen() {
         </h2>
         <p className="mt-3 text-pretty text-offwhite/80">
           Other sims do parts of this well. Star Citizen is the only one
-          building all of it in one persistent simulation — and the only one
-          where you can drop in for free during a Free Fly to verify that
-          claim yourself.
+          building all of it in one persistent simulation. During a Free Fly
+          event you can log in for free and check that claim yourself.
         </p>
       </header>
 
@@ -437,9 +446,9 @@ function FreeFlyCTA() {
             during a Free Fly.
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-offwhite/80">
-            Free Fly events run several times a year — anyone with a free
-            account gets a loaner ship plus a daily rotation of ships to test.
-            Use the referral code{' '}
+            Free Fly events run several times a year. None is announced right
+            now. During one, a free account gets a loaner ship plus a daily
+            rotation of ships to test. Use the referral code{' '}
             <code className="rounded bg-deepGreen/60 px-2 py-0.5 text-purple">
               STAR-GCQJ-N6NC
             </code>{' '}

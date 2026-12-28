@@ -28,6 +28,9 @@ const START = 11;
 
 const INTERVAL_MS = 5000;
 
+const ARROW_CLS =
+  'inline-flex h-9 w-9 items-center justify-center rounded-full border border-offwhite/30 bg-deepGreen/70 text-offwhite transition hover:border-purple hover:bg-deepGreen focus:outline-none focus-visible:ring-2 focus-visible:ring-purple';
+
 export function HeroCarousel() {
   const [index, setIndex] = useState(START);
   const [paused, setPaused] = useState(false);
@@ -42,6 +45,9 @@ export function HeroCarousel() {
       if (timer.current) clearInterval(timer.current);
     };
   }, [paused]);
+
+  const step = (delta: number) =>
+    setIndex((i) => (i + delta + SLIDES.length) % SLIDES.length);
 
   return (
     <div
@@ -73,19 +79,28 @@ export function HeroCarousel() {
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-deepGreen via-deepGreen/30 to-transparent" />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-deepGreen/60 via-transparent to-transparent" />
 
-      <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-1.5">
-        {SLIDES.map((_, i) => (
-          <button
-            key={i}
-            type="button"
-            onClick={() => setIndex(i)}
-            aria-label={`Go to slide ${i + 1}`}
-            aria-current={i === index}
-            className={`h-1.5 rounded-full transition-all ${
-              i === index ? 'w-6 bg-purple' : 'w-1.5 bg-offwhite/40 hover:bg-offwhite/70'
-            }`}
-          />
-        ))}
+      {/* Arrows instead of one dot per slide: 18 dots with 24px tap targets
+          would not fit on a phone. */}
+      <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2">
+        <button
+          type="button"
+          onClick={() => step(-1)}
+          aria-label="Previous image"
+          className={ARROW_CLS}
+        >
+          <span aria-hidden>←</span>
+        </button>
+        <span className="min-w-[3.5rem] rounded-full bg-deepGreen/70 px-2 py-0.5 text-center text-xs tabular-nums text-offwhite/90">
+          {index + 1} / {SLIDES.length}
+        </span>
+        <button
+          type="button"
+          onClick={() => step(1)}
+          aria-label="Next image"
+          className={ARROW_CLS}
+        >
+          <span aria-hidden>→</span>
+        </button>
       </div>
     </div>
   );

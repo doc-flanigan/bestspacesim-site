@@ -35,7 +35,7 @@ type Props = {
 };
 
 export function CTAButton({
-  children = 'Try Star Citizen Free During Free Fly',
+  children = 'Start Star Citizen — 50,000 UEC Bonus',
   className = '',
   size = 'md',
   trackingLabel,
@@ -108,7 +108,7 @@ export function CTAButton({
       href={href}
       target="_blank"
       rel="noopener noreferrer sponsored"
-      className={`group inline-flex items-center justify-center gap-2 rounded-full bg-purple ${sizeCls} font-semibold text-white shadow-glow transition hover:bg-purple-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-purple focus-visible:ring-offset-2 focus-visible:ring-offset-deepGreen ${className}`}
+      className={`group inline-flex items-center justify-center gap-2 rounded-full bg-purple-dark ${sizeCls} font-semibold text-white shadow-glow transition hover:bg-[#6d28d9] focus:outline-none focus-visible:ring-2 focus-visible:ring-purple focus-visible:ring-offset-2 focus-visible:ring-offset-deepGreen ${className}`}
       onClick={handleClick}
     >
       <span>{variants ? variants[abVariant] : children}</span>

@@ -10,14 +10,14 @@ import { GAMES } from '@/data/games';
  * 2026-12-01, item 7). Bump a page's date in the same commit that changes it.
  */
 const PAGE_DATES: Record<string, string> = {
-  '': '2026-12-01',
-  '/comparison': '2026-10-20',
-  '/star-citizen': '2026-12-01',
-  '/is-star-citizen-worth-it': '2026-12-01',
-  '/is-star-citizen-a-scam': '2026-12-01',
-  '/star-citizen-player-count': '2026-12-01',
-  '/best-space-games': '2026-12-01',
-  '/star-citizen-vs': '2026-12-01', // every /star-citizen-vs/* page (shared template)
+  '': '2026-12-28',
+  '/comparison': '2026-12-28',
+  '/star-citizen': '2026-12-22',
+  '/is-star-citizen-worth-it': '2026-12-28',
+  '/is-star-citizen-a-scam': '2026-12-28',
+  '/star-citizen-player-count': '2026-12-22',
+  '/best-space-games': '2026-12-28',
+  '/star-citizen-vs': '2026-12-28', // every /star-citizen-vs/* page (shared template)
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
