@@ -11,10 +11,14 @@ import { LIVE_BUILD as LIVE_BUILD_INFO } from '@/data/live-build';
 
 const SC = GAMES.find((g) => g.id === 'star-citizen')!;
 
-// One date for every "as of" on these pages. Live build: ledger claim
-// current-alpha-version-4-10-3. Prices: read from each priceSource on this date.
-const UPDATED = 'December 2, 2026';
-// Read from the site-wide constant (src/data/live-build.ts).
+// Two separate dates, so the header never claims an "Updated" date older than
+// the build it names. UPDATED: last substantive edit to these pages.
+// PRICES_READ: the day every priceSource in src/data/games.ts was last read (keep
+// it in step with priceRead there).
+const UPDATED = 'December 28, 2026';
+const PRICES_READ = 'December 28, 2026';
+// Live build: read from the site-wide constant (src/data/live-build.ts), which
+// names its ledger claim.
 const LIVE_BUILD = `Alpha ${LIVE_BUILD_INFO.version}`;
 const LIVE_BUILD_DATE = LIVE_BUILD_INFO.released;
 
@@ -27,43 +31,41 @@ function opponentBySlug(slug: string): Game | undefined {
   return GAMES.find((g) => g.id === slug && g.id !== 'star-citizen');
 }
 
-// Per-matchup answer-first title, snippet and lead (Grok audit 2026-12-01,
+// Per-matchup answer-first title and snippet (Grok audit 2026-12-01,
 // item 5: /star-citizen-vs/starfield had 221 impressions, 0 clicks, position ~9).
 // `title` is absolute (no site suffix) so it fits in the result.
 // Do NOT add elite-dangerous here: its default title already earns the clicks
 // for the "star citizen vs elite dangerous 2026" queries (SEO & AEO Desk,
-// 2026-12-02). Its answer block lives in MATCHUP_DEPTH instead.
-const VS_OVERRIDES: Record<string, { title: string; description: string; lead: string }> = {
+// 2026-12-02). Quick answers for every matchup live in MATCHUP_DEPTH.
+const VS_OVERRIDES: Record<string, { title: string; description: string }> = {
   starfield: {
     title: 'Star Citizen vs Starfield: Sim Universe or Solo RPG? (2026)',
     description:
       'Short answer: Starfield is a finished single-player RPG; Star Citizen is a seamless online space sim, still in alpha. Which to pick, and why.',
-    lead: 'Short answer: play Starfield if you want a finished single-player Bethesda RPG with quests, companions and a story. Play Star Citizen if you want to fly every step from a planet surface to orbit, in an online universe shared with other players. Starfield is the polished game today; Star Citizen is still in alpha, and you can try it free during a Free Fly event.',
   },
   'x4-foundations': {
     title: 'X4 Foundations vs Star Citizen: Solo Empire or Online Sim? (2026)',
     description:
       'Short answer: X4 is a single-player sandbox where you build a trade and war empire; Star Citizen is an online space sim you fly and walk in first person, still in alpha.',
-    lead: 'Short answer: play X4: Foundations if you want a single-player sandbox where you grow from one ship to running stations, trade routes and whole fleets, with mod support. Play Star Citizen if you want to fly, land, walk and fight in first person in an online universe shared with other players. X4 is a finished game; Star Citizen is still in alpha, and a free account can play it during a Free Fly event.',
   },
 };
 
 type GoalRow = { goal: string; sc: string; opp: string };
 type Depth = {
-  /** Answer block for matchups that keep their default title (no override). */
-  lead?: string;
+  /** "Quick answer" at the top of the page. Keep it to 40-50 words. */
+  lead: string;
   pickSc: string[];
   pickOpp: string[];
   byGoal: GoalRow[];
 };
 
 // Decision sections, built only from facts we can source: the claims ledger
-// for Star Citizen, Steam store data (read 2026-12-02) and the game data in
+// for Star Citizen, Steam store data (read 2026-12-28) and the game data in
 // src/data/games.ts for the other game. Competitor-driven (starcitizenreferrals.com,
 // theimpound.com vs-Elite pages), but organised by what the player wants, not padded.
 const MATCHUP_DEPTH: Record<string, Depth> = {
   'elite-dangerous': {
-    lead: `Short answer: pick Elite Dangerous if you want a finished, stable space sim with a 1:1 scale Milky Way to explore, a Solo mode, and a low price ($24.99 list on Steam, $9.99 on sale when we checked on ${UPDATED}). Pick Star Citizen if you want to fly, land, walk and fight in one seamless online world shared with other players, and you can live with alpha bugs. Star Citizen runs only on Windows PC, and a free account can play it during a Free Fly event.`,
+    lead: 'Pick Elite Dangerous for a finished space sim with a 1:1 scale Milky Way and a Solo mode. Pick Star Citizen to fly, land, walk and fight in one online world. It is still in alpha, runs only on Windows PC, and needs a game package outside Free Fly events.',
     pickSc: [
       'You want to leave your seat, walk through your ship and step out onto a moon or into a city, with no loading screen between space and the surface.',
       'You want on-foot FPS combat and ship combat in the same game.',
@@ -75,7 +77,7 @@ const MATCHUP_DEPTH: Record<string, Depth> = {
       'You want to explore a 1:1 scale Milky Way: far more places than Star Citizen’s three live systems.',
       'You want a finished game with a stable client, not an alpha.',
       'You want to play alone: Elite has a Solo mode as well as open multiplayer.',
-      `You want the cheaper start: $24.99 list on Steam ($9.99 on sale on ${UPDATED}), against $45 on sale ($60 list) for Star Citizen’s First Flight Pack.`,
+      `You want the cheaper start: $19.99 list on Steam ($4.99 on sale on ${PRICES_READ}), against $45 on sale ($60 list) for Star Citizen’s First Flight Pack.`,
       'You care more about flight and long trips than about on-foot play. Elite’s on-foot content (Odyssey) feels added on.',
     ],
     byGoal: [
@@ -88,6 +90,7 @@ const MATCHUP_DEPTH: Record<string, Depth> = {
     ],
   },
   starfield: {
+    lead: 'Pick Starfield for a finished single-player Bethesda RPG with quests, companions and a story. Pick Star Citizen to fly from a planet’s surface to orbit yourself, in an online universe shared with other players. Starfield is complete today. Star Citizen is still in alpha, with bugs to match.',
     pickSc: [
       'You want to fly from orbit to the ground yourself, with no loading screen between space and a planet’s surface.',
       'You want to play with other people in one persistent online universe.',
@@ -111,6 +114,7 @@ const MATCHUP_DEPTH: Record<string, Depth> = {
     ],
   },
   'x4-foundations': {
+    lead: 'Pick X4: Foundations for a single-player sandbox where you grow from one ship to stations, trade and whole fleets, with mod support. Pick Star Citizen to fly, land, walk and fight in first person, online with other players. X4 is finished. Star Citizen is still in alpha.',
     pickSc: [
       'You want to fly one ship in first person, walk around it, and fight on foot.',
       'You want to land on planets and moons without a loading screen.',
@@ -131,6 +135,57 @@ const MATCHUP_DEPTH: Record<string, Depth> = {
       { goal: 'Planetary landing', sc: 'Seamless landings on planets and moons', opp: 'No' },
       { goal: 'Game state', sc: `Alpha (live build ${LIVE_BUILD}, ${LIVE_BUILD_DATE})`, opp: 'Released 2018' },
       { goal: 'Platform', sc: 'Windows PC only, through the RSI Launcher', opp: 'Windows and Linux on Steam' },
+    ],
+  },
+  'no-mans-sky': {
+    lead: 'Pick No Man’s Sky for a relaxed sandbox where you build bases and explore, alone or with friends. Pick Star Citizen for a deeper sim with cockpit and on-foot combat in one shared online universe. No Man’s Sky is friendly to new players. Star Citizen is still in alpha.',
+    pickSc: [
+      'You want a true space sim. No Man’s Sky plays more like an exploration RPG, and its combat is light by sim standards.',
+      'You want on-foot FPS combat and cockpit ship combat to be core parts of the game.',
+      'You want to share one persistent universe with other players, with careers like mining, hauling and salvage.',
+      'You want to try it before you pay: during a Free Fly event, a free account can play the full game.',
+      `You can live with alpha software. The live build is ${LIVE_BUILD}, and features still change from patch to patch.`,
+    ],
+    pickOpp: [
+      'You want a calm game to build and explore in. Base-building is one of its strengths.',
+      'You want to play alone or in co-op. It has single-player and online co-op.',
+      'You are new to space games. It is easier to learn than Star Citizen.',
+      'You play on a Mac: the Steam version runs on Windows and Mac. Star Citizen is Windows only.',
+      `You want a finished game with a one-time price: $59.99 list on Steam ($23.99 on sale on ${PRICES_READ}).`,
+    ],
+    byGoal: [
+      { goal: 'Exploring', sc: 'Three live systems (Stanton, Pyro, Nyx), with planets and moons you can land on', opp: 'A procedurally generated universe, though the variety thins out over time' },
+      { goal: 'Playing alone', sc: 'Online only; you can fly solo, but always in the shared universe', opp: 'Yes, it has a single-player mode' },
+      { goal: 'Playing with friends', sc: 'Crew one ship together in the same persistent universe', opp: 'Yes, online co-op' },
+      { goal: 'Combat', sc: 'Cockpit ship combat and on-foot FPS combat', opp: 'Both, but lighter than in a full sim' },
+      { goal: 'Game state', sc: `Alpha (live build ${LIVE_BUILD}, ${LIVE_BUILD_DATE})`, opp: 'Released 2016' },
+      { goal: 'Platform', sc: 'Windows PC only, through the RSI Launcher', opp: 'Windows and Mac on Steam' },
+    ],
+  },
+  'eve-online': {
+    lead: 'Pick EVE Online for a free-to-play MMO built on player politics, trade and large-scale war. Pick Star Citizen to sit in the cockpit, then land, walk and fight on foot. EVE has no cockpit flight. Star Citizen is still in alpha and needs a game package outside Free Fly events.',
+    pickSc: [
+      'You want to fly from the cockpit. EVE has no cockpit-perspective flight.',
+      'You want to leave your ship, walk around and fight on foot. EVE has no on-foot combat.',
+      'You want to land on planets and moons yourself, with no loading screen.',
+      'You want hands-on careers like mining, hauling and salvage.',
+      `You can live with alpha software. The live build is ${LIVE_BUILD}, and features still change from patch to patch.`,
+    ],
+    pickOpp: [
+      'You want player politics and a player economy above all. No other game we rank matches EVE there.',
+      'You want one single-shard world with thousands of star systems, where player corporations fight real wars.',
+      `You want to start for free at any time. EVE was free-to-play on Steam when we checked on ${PRICES_READ}, with an optional paid Omega subscription.`,
+      'You play on a Mac: the Steam version runs on Windows and Mac. Star Citizen is Windows only.',
+      'You don’t mind a steep learning curve and a lot of spreadsheets.',
+    ],
+    byGoal: [
+      { goal: 'Flying', sc: 'You fly in first person, from the cockpit', opp: 'No cockpit-perspective flight' },
+      { goal: 'Fighting on foot', sc: 'Yes, FPS combat is part of the core game', opp: 'No' },
+      { goal: 'Planetary landing', sc: 'Seamless landings on planets and moons', opp: 'No' },
+      { goal: 'Trade and politics', sc: 'Player-driven economy, with mining, hauling and salvage careers', opp: 'Run by players: corporations, markets and wars' },
+      { goal: 'Cost to start', sc: `$45 on sale ($60 list) on ${PRICES_READ}, or free during a Free Fly event`, opp: 'Free-to-play, with an optional Omega subscription' },
+      { goal: 'Game state', sc: `Alpha (live build ${LIVE_BUILD}, ${LIVE_BUILD_DATE})`, opp: 'Released 2003' },
+      { goal: 'Platform', sc: 'Windows PC only, through the RSI Launcher', opp: 'Windows and Mac on Steam' },
     ],
   },
 };
@@ -194,9 +249,7 @@ export default async function VersusPage({ params }: { params: Promise<{ slug: s
   const opp = opponentBySlug(slug);
   if (!opp) notFound();
 
-  const override = VS_OVERRIDES[opp.id];
   const depth = MATCHUP_DEPTH[opp.id];
-  const lead = override?.lead ?? depth?.lead;
 
   const oppPrice =
     opp.priceUSD === 0
@@ -209,12 +262,12 @@ export default async function VersusPage({ params }: { params: Promise<{ slug: s
       a: `It depends on what you want. Star Citizen is the deeper living universe: seamless flight, FPS combat and a player economy in one shared world, but it is still in alpha. ${opp.title} is the better pick for ${lc(opp.bestFor).replace(/\.$/, '')}.`,
     },
     {
-      q: `Is ${opp.title} or Star Citizen worth it in 2026?`,
+      q: `Is ${opp.title} or Star Citizen worth it right now?`,
       a: `Both are worth it for different players. Star Citizen is the pick if you want an ambitious, evolving universe and can tolerate alpha rough edges (the live build is ${LIVE_BUILD}). ${opp.title} is the safer, more finished choice for ${lc(opp.bestFor)}`,
     },
     {
       q: `Which is cheaper, Star Citizen or ${opp.title}?`,
-      a: `${oppPrice} Star Citizen's one starter package, the First Flight Pack, is $45 on sale ($60 list) on the RSI store, read ${UPDATED}. During a Free Fly event a free account can play Star Citizen at no cost, so trying it can cost nothing.`,
+      a: `${oppPrice} Star Citizen's one starter package, the First Flight Pack, is $45 on sale ($60 list) on the RSI store, read ${PRICES_READ}. During a Free Fly event a free account can play Star Citizen at no cost, so trying it can cost nothing.`,
     },
     {
       q: 'Can you play Star Citizen for free?',
@@ -251,31 +304,33 @@ export default async function VersusPage({ params }: { params: Promise<{ slug: s
       {/* Hero + verdict */}
       <section className="mx-auto max-w-4xl px-4 pt-12 sm:px-6 sm:pt-16">
         <p className="text-xs font-semibold uppercase tracking-[0.25em] text-purple">
-          Head-to-head · 2026
+          Head-to-head
         </p>
         <h1 className="mt-3 text-balance font-display text-4xl font-semibold leading-tight text-offwhite sm:text-5xl md:text-6xl">
           Star Citizen vs {opp.title}
         </h1>
         <p className="mt-4 text-sm text-muted">
-          Updated {UPDATED} · Star Citizen live build: {LIVE_BUILD} (released {LIVE_BUILD_DATE}) ·
-          Prices read {UPDATED} from the stores linked in the table
+          Page updated {UPDATED} · Star Citizen live build: {LIVE_BUILD} (released {LIVE_BUILD_DATE}) ·
+          Prices last read {PRICES_READ}
         </p>
-        {lead && (
-          <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-offwhite/85 sm:text-lg">
-            {lead}
-          </p>
-        )}
 
-        <div className="mt-6 rounded-2xl border border-purple/40 bg-greenMid/40 p-6 sm:p-8">
+        <div
+          className="mt-5 rounded-2xl border border-purple/40 bg-greenMid/40 p-5 sm:p-8"
+          data-quick-answer
+        >
           <h2 className="text-[11px] font-semibold uppercase tracking-wider text-purple">
-            Quick verdict
+            Quick answer
           </h2>
-          <p className="mt-3 text-pretty text-base leading-relaxed text-offwhite/90 sm:text-lg">
-            <strong className="text-offwhite">Choose Star Citizen</strong> if you want the
-            most ambitious living universe in the genre — seamless flight, FPS, and a shared
-            player economy in one world, still in alpha.{' '}
-            <strong className="text-offwhite">Choose {opp.title}</strong> if you want{' '}
-            {lc(opp.bestFor)}
+          <p className="mt-2 text-pretty text-base leading-relaxed text-offwhite/90 sm:text-lg">
+            {depth?.lead ?? (
+              <>
+                <strong className="text-offwhite">Choose Star Citizen</strong> if you want the
+                most ambitious living universe in the genre — seamless flight, FPS, and a shared
+                player economy in one world, still in alpha.{' '}
+                <strong className="text-offwhite">Choose {opp.title}</strong> if you want{' '}
+                {lc(opp.bestFor)}
+              </>
+            )}
           </p>
           <p className="mt-4 text-sm text-offwhite/70">
             No score on this page. The scores on our rankings are the site owner&apos;s

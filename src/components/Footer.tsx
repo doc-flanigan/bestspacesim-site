@@ -19,7 +19,7 @@ export function Footer() {
             </span>
           </div>
           <p className="mt-3 max-w-xs text-sm text-muted">
-            Independent rankings of the best space simulation games of 2026.
+            Independent rankings of the best space simulation games.
             Part of the dayonecitizen.com fan-site network.
           </p>
         </div>
@@ -44,7 +44,26 @@ export function Footer() {
                 Star Citizen review
               </Link>
             </li>
-
+            <li>
+              <Link href="/best-space-games" className="hover:text-offwhite">
+                Best space games
+              </Link>
+            </li>
+            <li>
+              <Link href="/is-star-citizen-worth-it" className="hover:text-offwhite">
+                Is Star Citizen worth it?
+              </Link>
+            </li>
+            <li>
+              <Link href="/is-star-citizen-a-scam" className="hover:text-offwhite">
+                Is Star Citizen a scam?
+              </Link>
+            </li>
+            <li>
+              <Link href="/star-citizen-player-count" className="hover:text-offwhite">
+                Star Citizen player count
+              </Link>
+            </li>
           </ul>
         </div>
 

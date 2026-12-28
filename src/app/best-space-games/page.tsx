@@ -103,7 +103,7 @@ export default function BestSpaceGamesPage() {
         </p>
         <p className="mt-3 max-w-2xl text-sm text-muted">
           How we rank: the order and scores are the site owner&apos;s editorial opinion,
-          not a formula. Prices were read on December 2, 2026 from the RSI store and
+          not a formula. Prices were read on December 28, 2026 from the RSI store and
           Steam; sales change them often.
         </p>
       </section>

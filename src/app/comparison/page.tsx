@@ -15,12 +15,12 @@ export const metadata = {
 
 const faqs = [
   {
-    q: 'Which space sim is best overall in 2026?',
+    q: 'Which space sim is best overall?',
     a: 'Star Citizen (9.4/10) tops our rankings for players who want a persistent living universe, with the caveat that it is alpha software. Elite Dangerous (8.2/10) is the strongest finished space sim.',
   },
   {
     q: 'Which space sim can I try for free?',
-    a: 'Star Citizen is free during its periodic Free Fly events — no purchase required, just a free RSI account. The other games on this list are paid, though several see frequent Steam sales.',
+    a: 'Star Citizen is free during its periodic Free Fly events — no purchase required, just a free RSI account. EVE Online is free-to-play all the time, with an optional paid subscription. The other four games are paid, though several see frequent Steam sales.',
   },
   {
     q: 'Which space sim is best for single-player?',
@@ -53,7 +53,7 @@ export default function ComparisonPage() {
       />
       <section className="mx-auto max-w-6xl px-4 pt-12 sm:px-6 sm:pt-16">
         <p className="text-xs font-semibold uppercase tracking-[0.25em] text-purple">
-          Comparison · 2026
+          Comparison
         </p>
         <h1 className="mt-3 text-balance font-display text-4xl font-semibold leading-tight text-offwhite sm:text-5xl md:text-6xl">
           Compare every major space sim, side by side

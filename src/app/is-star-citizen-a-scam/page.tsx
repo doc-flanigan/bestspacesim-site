@@ -54,14 +54,14 @@ const skepticCase: { heading: string; body: SectionBlock[] }[] = [
   {
     heading: 'What $45 actually gets you',
     body: [
-      'The minimum entry is now the Star Citizen First Flight Pack — $45 on sale (25% off its $60 list price as of October 2026): a game download, an Aurora Mk II starter ship, six months of insurance, 10,000 starting UEC, and 30-day loaner access to three more starter ships (RSI’s pledge store lists a Drake Golem for mining, a MISC Fortune for salvage, and a Crusader Intrepid for cargo hauling). It is a one-time purchase with no subscription. Updated October 2026: RSI now sells one starter package, so older guides that list several packs are out of date. Everything beyond that is optional. Nobody needs a $600 ship to play; the whales fund the development, and the $45 player flies in the same universe.',
+      'The minimum entry is now the Star Citizen First Flight Pack — $45 on sale (25% off its $60 list price when read on December 28, 2026): a game download, an Aurora Mk II starter ship, six months of insurance, 10,000 starting UEC, and 30-day loaner access to three more starter ships (RSI’s pledge store lists a Drake Golem for mining, a MISC Fortune for salvage, and a Crusader Intrepid for cargo hauling). It is a one-time purchase with no subscription. Since October 2026, RSI has sold just this one starter package, so older guides that list several packs are out of date. Everything beyond that is optional. Nobody needs a $600 ship to play; the whales fund the development, and the $45 player flies in the same universe.',
       {
         images: [
           {
             src: '/images/screenshots/getting-started-game-package-starter-packs-list.jpg',
             alt: 'Earlier screenshot of the RSI store list of starter Game Packages, before RSI replaced them with the single First Flight Pack',
             caption:
-              'An earlier view of the RSI store, before October 2026. RSI now lists one Game Package, the First Flight Pack: $45 on sale ($60 list), one-time, no subscription.',
+              'An earlier view of the RSI store, before October 2026. RSI now lists one Game Package, the First Flight Pack: $45 on sale ($60 list) when read on December 28, 2026, one-time, no subscription.',
             width: 1200,
             height: 561,
           },
@@ -241,7 +241,7 @@ export default function ScamPage() {
             cover who should buy and who should wait.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <CTAButton trackingLabel="scam-page-cta">Try Star Citizen Free</CTAButton>
+            <CTAButton trackingLabel="scam-page-cta">Create a Free RSI Account</CTAButton>
             <SecondaryButton>Star Citizen Beginner&apos;s Guide</SecondaryButton>
           </div>
           <p className="mt-3 text-xs text-muted">
